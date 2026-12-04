@@ -18,8 +18,18 @@ window.SITE = {
      - tipo:    "corto" (vertical 9:16) o "largo" (horizontal 16:9)
      Mientras la lista esté vacía, se muestran huecos de ejemplo. */
   videos: [
-    // { src: "videos/finanzas-reel.mp4", poster: "", titulo: "Reel de inversión", nicho: "Finanzas", tipo: "corto" },
-    // { src: "videos/youtube-tecnologia.mp4", titulo: "Vídeo YouTube IA", nicho: "Tecnología", tipo: "largo" },
+    { src: "videos/_WEB/videos/corto-entregas.mp4", poster: "videos/_WEB/videos/corto-entregas.jpg", titulo: "Vídeo de marca personal", nicho: "Marca personal", tipo: "corto" },
+    { src: "videos/_WEB/videos/corto-ortodoncia.mp4", poster: "videos/_WEB/videos/corto-ortodoncia.jpg", titulo: "3 hábitos de ortodoncia", nicho: "Salud", tipo: "corto" },
+    { src: "videos/_WEB/videos/largo-trading-hook.mp4", poster: "videos/_WEB/videos/largo-trading-hook.jpg", titulo: "Hook con motion graphics", nicho: "Finanzas", tipo: "largo" },
+    { src: "videos/_WEB/videos/corto-hector.mp4", poster: "videos/_WEB/videos/corto-hector.jpg", titulo: "Promo de productor digital", nicho: "Negocios", tipo: "corto" },
+    { src: "videos/_WEB/videos/corto-dra-monica.mp4", poster: "videos/_WEB/videos/corto-dra-monica.jpg", titulo: "Blanqueamiento dental", nicho: "Salud", tipo: "corto" },
+    { src: "videos/_WEB/videos/largo-trading-riqueza.mp4", poster: "videos/_WEB/videos/largo-trading-riqueza.jpg", titulo: "YouTube de trading", nicho: "Finanzas", tipo: "largo" },
+    { src: "videos/_WEB/videos/corto-analisis.mp4", poster: "videos/_WEB/videos/corto-analisis.jpg", titulo: "Análisis táctico", nicho: "Deportes", tipo: "corto" },
+    { src: "videos/_WEB/videos/corto-pantera.mp4", poster: "videos/_WEB/videos/corto-pantera.jpg", titulo: "Anuncio de vlog", nicho: "Música", tipo: "corto" },
+    { src: "videos/_WEB/videos/largo-trading-fomo.mp4", poster: "videos/_WEB/videos/largo-trading-fomo.jpg", titulo: "Vídeo sobre el FOMO", nicho: "Finanzas", tipo: "largo" },
+    { src: "videos/_WEB/videos/corto-rale11.mp4", poster: "videos/_WEB/videos/corto-rale11.jpg", titulo: "Consejo de creador", nicho: "Desarrollo personal", tipo: "corto" },
+    { src: "videos/_WEB/videos/corto-resultados.mp4", poster: "videos/_WEB/videos/corto-resultados.jpg", titulo: "Resultados de la jornada", nicho: "Deportes", tipo: "corto" },
+    { src: "videos/_WEB/videos/largo-promo-luca.mp4", poster: "videos/_WEB/videos/largo-promo-luca.jpg", titulo: "Promo con motion graphics", nicho: "Motion graphics", tipo: "largo" },
   ],
 
   /* TESTIMONIOS / RESULTADOS (solo reales)
