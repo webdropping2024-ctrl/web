@@ -16,62 +16,115 @@
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // ---------- portfolio ----------
-  const car = $("#carousel");
-  const vids = (S.videos || []).filter(v => v && v.src);
-  const demo = [
-    { tipo: "corto", nicho: "Finanzas", titulo: "Tu vídeo aquí" },
-    { tipo: "corto", nicho: "Fitness", titulo: "Tu vídeo aquí" },
-    { tipo: "largo", nicho: "Educación", titulo: "Tu vídeo aquí" },
-    { tipo: "corto", nicho: "Desarrollo personal", titulo: "Tu vídeo aquí" },
-    { tipo: "corto", nicho: "Tecnología", titulo: "Tu vídeo aquí" },
-    { tipo: "largo", nicho: "Negocios", titulo: "Tu vídeo aquí" },
-  ];
-  const items = vids.length ? vids : demo;
+  const esc = t => String(t || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const all = (S.videos || []).filter(v => v && v.src);
+  const feat = all.find(v => v.destacado) || all.find(v => v.tipo === "largo");
+  const shorts = all.filter(v => v.tipo !== "largo");
+  const longs = all.filter(v => v.tipo === "largo" && v !== feat);
+  const order = [feat, ...shorts, ...longs].filter(Boolean); // orden del visor
+  const canHover = window.matchMedia("(hover:hover)").matches;
+  if (!canHover) $(".pf__sub").textContent = "Fragmentos reales de vídeos editados para creadores y marcas. Se reproducen solos; toca uno para verlo con sonido.";
 
-  function render(filter) {
-    car.innerHTML = "";
-    items.filter(v => filter === "todos" || v.tipo === filter).forEach(v => {
-      const el = document.createElement("article");
-      el.className = "work work--" + (v.tipo === "largo" ? "largo" : "corto");
-      const media = v.src
-        ? `<video src="${v.src}" ${v.poster ? `poster="${v.poster}"` : ""} muted loop playsinline preload="metadata"></video>
-           <button class="work__sound" aria-label="Activar sonido">🔇</button>`
-        : `<div class="work__ph"><span>▶</span><small>Vídeo de ejemplo</small></div>`;
-      el.innerHTML = `<div class="work__media">${media}</div>
-        <div class="work__meta"><b>${v.titulo || ""}</b><span>${v.nicho || ""} · ${v.tipo === "largo" ? "Vídeo largo" : "Vídeo corto"}</span></div>`;
-      car.appendChild(el);
-    });
-    setupVideos();
+  $("#nTodos").textContent = all.length;
+  $("#nCorto").textContent = shorts.length;
+  $("#nLargo").textContent = all.filter(v => v.tipo === "largo").length;
+
+  const tagsHTML = v => (v.tags || []).map(t => `<span>${esc(t)}</span>`).join("");
+  function card(v) {
+    const i = order.indexOf(v);
+    return `<button class="pv pv--${v.tipo === "largo" ? "largo" : "corto"}" data-i="${i}" aria-label="Ver ${esc(v.titulo)} con sonido">
+      <video src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} muted loop playsinline preload="none"></video>
+      <span class="pv__fmt">${v.tipo === "largo" ? "16:9" : "9:16"}</span>
+      <span class="pv__play" aria-hidden="true">▶</span>
+      <span class="pv__info"><span class="pv__nicho">${esc(v.nicho)}</span><b>${esc(v.titulo)}</b><span class="pv__tags">${tagsHTML(v)}</span></span>
+    </button>`;
   }
 
-  function setupVideos() {
+  if (feat) {
+    $("#pfFeatured").innerHTML = `
+      <div class="ft">
+        <div class="ft__media">
+          <video src="${esc(feat.src)}" ${feat.poster ? `poster="${esc(feat.poster)}"` : ""} muted loop playsinline autoplay preload="metadata"></video>
+        </div>
+        <div class="ft__copy">
+          <span class="ft__badge">★ Destacado</span>
+          <span class="pv__nicho">${esc(feat.nicho)}</span>
+          <h3>${esc(feat.titulo)}</h3>
+          ${feat.descripcion ? `<p>${esc(feat.descripcion)}</p>` : ""}
+          <div class="pv__tags">${tagsHTML(feat)}</div>
+          <button class="btn btn--y" data-i="${order.indexOf(feat)}">▶ Ver con sonido</button>
+        </div>
+      </div>`;
+  }
+  $("#pfShort").innerHTML = shorts.map(card).join("");
+  $("#pfLong").innerHTML = longs.map(card).join("");
+
+  // reproducir al pasar el ratón (ordenador) o al estar en pantalla (móvil)
+  const cards = $$(".pv");
+  cards.forEach(c => {
+    const v = $("video", c);
+    if (canHover) {
+      c.addEventListener("mouseenter", () => { v.preload = "auto"; v.play().catch(() => {}); c.classList.add("is-playing"); });
+      c.addEventListener("mouseleave", () => { v.pause(); c.classList.remove("is-playing"); });
+    }
+  });
+  if (!canHover) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
-    }), { threshold: 0.5 });
-    $$("video", car).forEach(v => io.observe(v));
-    $$(".work__sound", car).forEach(b => b.addEventListener("click", () => {
-      const v = b.previousElementSibling;
-      const unmute = v.muted;
-      $$("video", car).forEach(o => { o.muted = true; });
-      $$(".work__sound", car).forEach(o => (o.textContent = "🔇"));
-      v.muted = !unmute; b.textContent = unmute ? "🔊" : "🔇";
-      if (unmute) v.play().catch(() => {});
-    }));
+      const v = $("video", e.target);
+      if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); e.target.classList.add("is-playing"); }
+      else { v.pause(); e.target.classList.remove("is-playing"); }
+    }), { threshold: 0.6 });
+    cards.forEach(c => io.observe(c));
   }
+  const featVid = $("#pfFeatured video");
+  if (featVid) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? featVid.play().catch(() => {}) : featVid.pause()), { threshold: 0.3 }).observe(featVid);
 
+  // filtros
   $$(".tab").forEach(t => t.addEventListener("click", () => {
     $$(".tab").forEach(o => o.classList.remove("is-on"));
     t.classList.add("is-on");
-    render(t.dataset.filter);
+    const f = t.dataset.filter;
+    $("#pfFeatured").hidden = f === "corto";
+    $("#pfShortBlock").hidden = f === "largo";
+    $("#pfLongBlock").hidden = f === "corto";
   }));
-  render("todos");
 
-  // arrastrar carrusel con ratón
-  let down = false, sx = 0, sl = 0;
-  car.addEventListener("mousedown", e => { down = true; sx = e.pageX; sl = car.scrollLeft; car.classList.add("is-drag"); });
-  window.addEventListener("mouseup", () => { down = false; car.classList.remove("is-drag"); });
-  car.addEventListener("mousemove", e => { if (!down) return; e.preventDefault(); car.scrollLeft = sl - (e.pageX - sx); });
+  // visor a pantalla completa con sonido
+  const lb = $("#lb"), lbV = $("#lbVideo");
+  let cur = 0;
+  function openLb(i) {
+    cur = (i + order.length) % order.length;
+    const v = order[cur];
+    $$("video").forEach(o => o !== lbV && o.pause());
+    lbV.src = v.src; lbV.poster = v.poster || ""; lbV.muted = false;
+    lb.classList.toggle("is-largo", v.tipo === "largo");
+    $("#lbNicho").textContent = v.nicho || "";
+    $("#lbTitle").textContent = v.titulo || "";
+    $("#lbTags").textContent = (v.tags || []).join(" · ");
+    lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    lbV.play().catch(() => {});
+  }
+  function closeLb() {
+    lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true");
+    lbV.pause(); lbV.removeAttribute("src"); lbV.load();
+    document.body.style.overflow = "";
+    if (featVid) featVid.play().catch(() => {});
+  }
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-i]");
+    if (t && t.closest("#portfolio")) openLb(+t.dataset.i);
+  });
+  $("#lbClose").addEventListener("click", closeLb);
+  $("#lbPrev").addEventListener("click", () => openLb(cur - 1));
+  $("#lbNext").addEventListener("click", () => openLb(cur + 1));
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowRight") openLb(cur + 1);
+    if (e.key === "ArrowLeft") openLb(cur - 1);
+  });
 
   // ---------- tu semana ----------
   const week = {

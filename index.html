@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -114,23 +114,50 @@
 </section>
 
 <!-- PORTFOLIO -->
-<section class="sec" id="portfolio">
+<section class="sec pf" id="portfolio">
   <div class="wrap">
     <div class="sec__head">
       <div>
         <p class="eyebrow reveal">Portfolio</p>
         <h2 class="reveal">Mira cómo <em>editamos.</em></h2>
+        <p class="pf__sub reveal">Fragmentos reales de vídeos editados para creadores y marcas. Pasa el ratón por encima para verlos y pulsa para verlos con sonido.</p>
       </div>
       <div class="tabs reveal" role="tablist">
-        <button class="tab is-on" data-filter="todos">Todos</button>
-        <button class="tab" data-filter="corto">Vídeo corto</button>
-        <button class="tab" data-filter="largo">Vídeo largo</button>
+        <button class="tab is-on" data-filter="todos">Todos <span class="tab__n" id="nTodos"></span></button>
+        <button class="tab" data-filter="corto">Vídeo corto <span class="tab__n" id="nCorto"></span></button>
+        <button class="tab" data-filter="largo">Vídeo largo <span class="tab__n" id="nLargo"></span></button>
       </div>
     </div>
+
+    <div id="pfFeatured" class="pf__feat reveal"></div>
+
+    <div class="pf__block" id="pfShortBlock">
+      <div class="pf__label"><span>Vídeo corto</span><small>Reels · TikTok · Shorts · 9:16</small></div>
+      <div class="pf__grid pf__grid--short" id="pfShort"></div>
+    </div>
+
+    <div class="pf__block" id="pfLongBlock">
+      <div class="pf__label"><span>Vídeo largo</span><small>YouTube · 16:9</small></div>
+      <div class="pf__grid pf__grid--long" id="pfLong"></div>
+    </div>
+
+    <div class="pf__cta reveal">
+      <p><b>¿Quieres ver tu vídeo aquí?</b> Mándanos un fragmento y te lo editamos gratis.</p>
+      <a class="btn btn--y js-wa" href="#">Quiero mi prueba gratis →</a>
+    </div>
   </div>
-  <div class="carousel reveal" id="carousel"></div>
-  <div class="wrap"><p class="hint">Desliza para ver más →</p></div>
 </section>
+
+<!-- VISOR -->
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Reproductor de vídeo">
+  <button class="lb__x" id="lbClose" aria-label="Cerrar">✕</button>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <div class="lb__stage">
+    <video id="lbVideo" controls playsinline></video>
+    <div class="lb__meta"><span class="chip chip--ok" id="lbNicho"></span><b id="lbTitle"></b><small id="lbTags"></small></div>
+  </div>
+  <button class="lb__nav lb__nav--next" id="lbNext" aria-label="Siguiente">›</button>
+</div>
 
 <!-- TU SEMANA -->
 <section class="sec sec--light" id="tu-semana">
@@ -244,7 +271,7 @@
   </div>
 </footer>
 
-<script src="config.js?v=3"></script>
-<script src="main.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
