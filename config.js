@@ -3,10 +3,10 @@
    ========================================================= */
 window.SITE = {
   // Número de WhatsApp con prefijo de país, sin + ni espacios (ej. 34600111222)
-  whatsapp: "34XXXXXXXXX",
+  whatsapp: "34645924696",
   // Mensaje que aparece escrito al abrir WhatsApp
   whatsappMsg: "Hola Luca, he visto tu web y me gustaría hacer la prueba de edición gratis.",
-  instagram: "https://www.instagram.com/",
+  instagram: "https://www.instagram.com/luca_cardenas.edit/",
   tiktok: "https://www.tiktok.com/@viralstudio112",
 
   /* PORTFOLIO
