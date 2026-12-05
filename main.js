@@ -161,7 +161,9 @@
   // ---------- testimonios ----------
   const tw = $("#testis");
   const ts = (S.testimonios || []).filter(t => t && (t.texto || t.video));
-  if (ts.length) {
+  if (!tw) {
+    // sección de resultados oculta por ahora
+  } else if (ts.length) {
     tw.innerHTML = ts.map(t => `<article class="testi">
       ${t.video ? `<video src="${t.video}" controls playsinline preload="metadata"></video>` : ""}
       ${t.texto ? `<p>“${t.texto}”</p>` : ""}
