@@ -5,7 +5,7 @@
 
   // ---------- enlaces ----------
   const wa = "https://wa.me/" + (S.whatsapp || "") + "?text=" + encodeURIComponent(S.whatsappMsg || "");
-  $$(".js-wa").forEach(a => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
+  $$(".js-wa").forEach(a => { a.href = wa; a.target = "_blank"; a.rel = "noopener noreferrer"; });
   $$(".js-ig").forEach(a => (a.href = S.instagram || "#"));
   $$(".js-tt").forEach(a => (a.href = S.tiktok || "#"));
   $("#year").textContent = new Date().getFullYear();
