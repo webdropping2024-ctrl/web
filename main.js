@@ -149,10 +149,10 @@
   $$(".js-t,#packs").forEach(e => see.observe(e));
 
   /* lo que se mueve con el scroll */
-  const strip = $("#strip"), sph = $(".ph", strip), si = $$("i", strip), ni = $$("#nich li"), nl = $("#nich"), fin = $("#fin"), fw = $("#finW"), fl = $("#finL");
+  const strip = $("#strip"), sph = $(".ph", strip), si = $$("i", strip), ni = $$("#nich li"), nl = $("#nich"), fw = $("#finW");
   const links = $$("#menu a").map(a => [a, $(a.getAttribute("href"))]);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  let tick = 0, px = 0;
+  let tick = 0;
   const onScroll = () => {
     tick = 0;
     const H = innerHeight;
@@ -162,12 +162,14 @@
     si.forEach((e, k) => e.classList.toggle("is-on", p > (k + .15) / 4));
     const r = nl.getBoundingClientRect(), k = clamp(Math.floor((H * .55 - r.top) / r.height * ni.length), 0, ni.length - 1);
     ni.forEach((e, j) => e.classList.toggle("is-on", j === k));
-    if (!calm) { const f = fin.getBoundingClientRect(), q = clamp(f.top / H, -1, 1); fw.style.setProperty("--wx", (q * innerWidth * .05 - px * 14).toFixed(1) + "px"); fl.style.setProperty("--lx", (q * -60 + px * 26).toFixed(1) + "px"); }
+    if (!calm) { // el cabezal pinta la palabra y siempre llega al final de la página
+      const y = fw.getBoundingClientRect().top + scrollY, a = y - H * .92, z = Math.min(y - H * .3, document.documentElement.scrollHeight - H - 40);
+      fw.style.setProperty("--p", clamp((scrollY - a) / (z - a), 0, 1).toFixed(4));
+    }
     let on = null; links.forEach(([a, s]) => { if (s.getBoundingClientRect().top < H * .4) on = a; });
     links.forEach(([a]) => a === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   };
   const ask = () => { if (!tick) tick = requestAnimationFrame(onScroll); };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
-  if (mouse && !calm) fin.addEventListener("pointermove", e => { px = e.clientX / innerWidth * 2 - 1; ask(); }, { passive: true });
   onScroll();
 })();
