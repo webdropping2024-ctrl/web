@@ -42,7 +42,7 @@ button{background:none;border:0;cursor:pointer}
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s}
 .nav.is-on{background:var(--ink)}
 .nav__in{display:flex;align-items:center;gap:28px;height:68px}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;margin-right:auto}
+.logo{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;margin-right:auto}
 .logo::before{content:"";width:12px;height:12px;background:var(--y);border-radius:2px}
 .nav__links{display:flex;gap:26px;font-size:15px;color:var(--mut)}
 .nav__links a{padding:8px 0}
@@ -156,9 +156,11 @@ dd{color:var(--mutp);margin-top:4px}
 .fin h2{font-weight:400;line-height:1}
 .fin .it{display:block;font-size:clamp(34px,4.6vw,66px)}
 .fin__w{display:block;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(170px,35.5vw,500px);line-height:.98;letter-spacing:-.01em;margin-left:-.02em;color:var(--y);transform:translateX(var(--wx,0px))}
+.fin__in::after,.fin__copy::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,var(--ink));pointer-events:none}
+.fin__copy::before{display:none}
 .fin__copy{position:absolute;left:0;bottom:clamp(36px,4vw,60px);max-width:300px;z-index:3}
 .fin__copy p{font-weight:600;font-size:19px;line-height:1.35;margin-bottom:18px}
-.fin__luca{position:absolute;z-index:2;bottom:clamp(-200px,-13vw,-110px);left:54%;height:clamp(700px,66vw,930px);width:auto;max-width:none;transform:translateX(calc(-50% + var(--lx,0px)))}
+.fin__luca{position:absolute;z-index:2;bottom:clamp(-46px,-2.2vw,-5px);left:54%;height:clamp(537px,50.7vw,714px);width:auto;max-width:none;transform:translateX(calc(-50% + var(--lx,0px)))}
 
 /* pie */
 .foot{padding:34px 0;background:var(--ink)}
@@ -203,6 +205,7 @@ dd{color:var(--mutp);margin-top:4px}
   .nav.is-open .nav__links{visibility:visible;opacity:1;transform:none}
   .ft,.duo,.send{grid-template-columns:minmax(0,1fr)}
   .duo{align-items:start}
+  .fin__luca{left:63%}
   .steps{grid-template-columns:1fr 1fr;gap:36px 16px}
   .steps li{padding:0}
   .strip i{padding:9px 8px;text-align:center}
@@ -227,12 +230,14 @@ dd{color:var(--mutp);margin-top:4px}
   .fin__in{height:auto;padding-top:64px}
   .fin__w{font-size:36.8vw}
   .fin__copy{position:relative;bottom:auto;max-width:none;margin:150px -20px 0;padding:26px 20px 44px;background:var(--ink)}
-  .fin__luca{height:560px;bottom:-28px;left:52%}
+  .fin__luca{height:430px;bottom:72px;left:52%}
+  .fin__in::after{display:none}
+  .fin__copy::before{display:block;bottom:100%;height:90px}
   .btn{padding:15px 18px;font-size:16px}
   .foot__in{flex-direction:column;align-items:flex-start}
   .legal{padding-top:104px}
 }
-@media (max-width:440px){.nav .btn--sm{padding:9px 12px;font-size:14px}.steps h3{font-size:20px}}
+@media (max-width:440px){.nav__in{gap:10px}.nav .logo{font-size:16px;gap:8px}.nav .btn--sm{padding:9px 12px;font-size:14px}.steps h3{font-size:20px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}
