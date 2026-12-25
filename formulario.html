@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="format-detection" content="telephone=no">
+<title>Cuéntanos cómo quieres tus vídeos | Luca Cárdenas</title>
+<meta name="description" content="Ocho preguntas rápidas sobre la edición de tus vídeos. Sin datos personales.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Luca Cárdenas">
+<meta property="og:url" content="https://lucaedits.es/formulario">
+<meta property="og:title" content="Cuéntanos cómo quieres tus vídeos">
+<meta property="og:description" content="Ocho preguntas rápidas sobre tu edición. Sin datos personales.">
+<meta property="og:image" content="https://lucaedits.es/img/compartir.jpg?v=3">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icono-48.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="formulario.css?v=1">
+</head>
+<body class="fo">
+<header class="nav is-on"><div class="wrap nav__in"><a href="/" class="logo">Luca Cárdenas</a><a class="btn btn--sm btn--line" href="/#portfolio">Ver trabajos</a></div></header>
+
+<main class="wrap fm" id="fm">
+  <div class="fm__bar" id="bar" hidden>
+    <div class="fm__clips" id="clips" aria-hidden="true"></div>
+    <p class="fm__n" id="num" role="status"></p>
+  </div>
+
+  <section class="st" data-st="intro">
+    <h1 class="t"><span class="it">Cuéntanos cómo</span> <span class="xl">quieres tus vídeos</span></h1>
+    <p class="lead">Son 8 preguntas de marcar, unos 2 minutos. Con esto te editamos la prueba a tu gusto desde el primer intento.</p>
+    <p class="fm__pri"><b>Solo va de edición.</b> No pedimos datos personales y esta página no guarda nada. Al terminar se abre WhatsApp con tus respuestas y tú decides si las envías.</p>
+    <button class="btn" type="button" id="go">Empezar</button>
+  </section>
+
+  <section class="st" data-st="q" hidden>
+    <fieldset class="qs" id="qs"></fieldset>
+    <div class="fm__nav"><button class="btn btn--line" type="button" id="back">Atrás</button><button class="btn" type="button" id="next">Siguiente</button></div>
+  </section>
+
+  <section class="st" data-st="fin" hidden>
+    <h2 class="t" tabindex="-1" id="finT"><span class="it">Esto es lo que</span> <span class="xl">nos mandas</span></h2>
+    <dl class="res" id="res"></dl>
+    <label class="op op--line"><input type="checkbox" id="meet"><span>Prefiero hablarlo también en una videollamada corta</span></label>
+    <div class="fm__nav">
+      <button class="btn btn--line" type="button" id="edit">Cambiar algo</button>
+      <a class="btn" id="wa" href="https://wa.me/34645924696" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+    </div>
+    <p class="fm__alt">¿Hablamos por Instagram o correo? <button type="button" id="copy">Copia tus respuestas</button> y pégalas allí. <span id="copied" role="status"></span></p>
+  </section>
+  <noscript><p class="lead">Para rellenarlo hace falta activar JavaScript. También puedes escribirnos por <a href="https://wa.me/34645924696">WhatsApp</a>.</p></noscript>
+</main>
+
+<footer class="foot"><div class="wrap foot__in"><a href="/" class="logo">Luca Cárdenas</a><nav aria-label="Información legal"><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav></div></footer>
+<script src="config.js?v=20"></script>
+<script src="formulario.js?v=1"></script>
+</body>
+</html>
