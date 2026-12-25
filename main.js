@@ -150,7 +150,7 @@
 
   /* lo que se mueve con el scroll */
   const strip = $("#strip"), sph = $(".ph", strip), si = $$("i", strip), ni = $$("#nich li"), nl = $("#nich"), fw = $("#finW");
-  const links = $$("#menu a").map(a => [a, $(a.getAttribute("href"))]);
+  const links = $$("#menu a[href^=\"#\"]").map(a => [a, $(a.getAttribute("href"))]);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   let tick = 0;
   const onScroll = () => {
