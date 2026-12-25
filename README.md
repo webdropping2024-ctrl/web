@@ -1,19 +1,17 @@
-# Web · Luca Cárdenas — Edición de vídeo para creadores
+# Web de Luca Cárdenas
 
-Web estática (HTML + CSS + JS) lista para GitHub Pages.
+Web estática (HTML, CSS y JS sin librerías) publicada con GitHub Pages en https://lucaedits.es
 
-## Subirla a GitHub Pages
-1. Crea un repositorio nuevo en GitHub (por ejemplo `web`).
-2. Sube todos estos archivos a la raíz del repositorio.
-3. En el repositorio: **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**.
-4. En 1–2 minutos estará en `https://TU-USUARIO.github.io/web/`.
+## Qué se cambia y dónde
+Casi todo está en `config.js`:
+- `whatsapp`, `instagram`, `tiktok`: contacto.
+- `videos`: los trabajos. `poster` es la portada (carpeta `img/`).
+- `testimonios`: solo opiniones reales. La sección aparece sola al añadir la primera.
 
-## Qué editar
-Todo se cambia en **`config.js`**:
-- `whatsapp`: tu número con prefijo (ej. `34600111222`).
-- `instagram`, `tiktok`: tus perfiles.
-- `videos`: los vídeos del portfolio (súbelos a la carpeta `videos/`).
-- `testimonios`: solo opiniones reales de clientes.
+## Al subir vídeos
+- MP4 H.264 en SDR (Rec. 709). Los exportados en HDR/HLG salen con los colores cambiados.
+- 540x960 o 960x540 y menos de 2 MB por fragmento.
+- Pide permiso a quien aparezca antes de publicarlo.
 
-> GitHub no acepta archivos de más de 100 MB. Exporta los vídeos de muestra
-> en MP4 (H.264) comprimidos, idealmente por debajo de 20–30 MB cada uno.
+## Si cambias un archivo CSS o JS
+Sube el número `?v=` en `index.html` para que los visitantes reciban la versión nueva.

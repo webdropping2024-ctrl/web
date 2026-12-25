@@ -2,283 +2,249 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luca Cárdenas · Edición de vídeo para creadores</title>
-<meta name="description" content="Edición de vídeo profesional para creadores de contenido. Tú grabas, nosotros editamos. Vídeos cortos en 24 h y largos en 3 días. Primera prueba gratis.">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<title>Luca Cárdenas | Edición de vídeo para creadores</title>
+<meta name="description" content="Tú grabas, nosotros editamos. Edición de vídeo para creadores: cortos en 24 horas, largos en 3 días y la primera prueba gratis.">
+<link rel="canonical" href="https://lucaedits.es/">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Luca Cárdenas">
+<meta property="og:url" content="https://lucaedits.es/">
+<meta property="og:title" content="Tú grabas. Nosotros editamos.">
+<meta property="og:description" content="Edición de vídeo para creadores. Cortos en 24 horas, largos en 3 días y la primera prueba gratis.">
+<meta property="og:image" content="https://lucaedits.es/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luca Cárdenas delante de la palabra «gratis». Texto: tú grabas, nosotros editamos.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icono-48.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=9">
-<link rel="stylesheet" href="fx.css?v=9">
+<link rel="preload" href="fonts/old-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-toma.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="fx.css?v=20">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Luca Cárdenas, edición de vídeo","url":"https://lucaedits.es/","image":"https://lucaedits.es/img/compartir.jpg","description":"Edición de vídeo para creadores de contenido: Reels, TikTok, Shorts y YouTube.","founder":{"@type":"Person","name":"Luca Cárdenas","jobTitle":"Editor de vídeo"},"areaServed":"ES","knowsLanguage":"es","sameAs":["https://www.instagram.com/luca_cardenas.edit/","https://www.tiktok.com/@viralstudio112"]}
+</script>
 </head>
 <body>
-<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<!-- NAV -->
-<header class="nav" id="top">
+<header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a href="#top" class="logo">LUCA<span>●</span>CÁRDENAS</a>
-    <nav class="nav__links">
-      <a href="#sistema">Sistema</a>
-      <a href="#portfolio">Portfolio</a>
+    <a href="#inicio" class="logo">Luca Cárdenas</a>
+    <button class="nav__btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="nav__links" id="menu" aria-label="Principal">
+      <a href="#portfolio">Trabajos</a>
       <a href="#tu-semana">Tu semana</a>
       <a href="#como-funciona">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="#dudas">Dudas</a>
     </nav>
-    <a class="btn btn--y btn--sm js-wa" href="#">Hablemos</a>
+    <a class="btn btn--sm js-wa" href="https://wa.me/34645924696" target="_blank" rel="noopener noreferrer">Escríbenos</a>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <canvas class="hero__gl" id="heroGL" aria-hidden="true"></canvas>
-  <div class="wrap hero__grid">
-    <div class="hero__copy reveal">
-      <p class="eyebrow">Edición de vídeo para creadores de contenido</p>
-      <h1>Tú grabas.<br>Nosotros <em>editamos.</em></h1>
-      <p class="lead">Edición profesional, al día con las tendencias y hecha a la medida de tu nicho y tu estilo. Para que publiques con constancia sin pasarte horas editando.</p>
-      <div class="hero__ctas">
-        <a class="btn btn--y js-wa" href="#">Quiero mi prueba gratis →</a>
-        <a class="btn btn--ghost" href="#portfolio">Ver trabajos</a>
+<main id="contenido">
+
+<!-- PORTADA -->
+<section class="hero" id="inicio">
+  <div class="wrap hero__top">
+    <div class="hero__copy">
+      <h1 class="t t--1"><span class="it">Tú grabas.</span> <span class="xl">Nosotros editamos</span></h1>
+      <p class="lead">Edición de vídeo para creadores que publican cada semana. Los cortos, en <b>24 horas</b>. Los largos, en <b>3 días</b>. Y la primera prueba, <b>gratis</b>.</p>
+      <div class="ctas">
+        <a class="btn js-wa" href="https://wa.me/34645924696" target="_blank" rel="noopener noreferrer">Pide tu prueba gratis</a>
+        <a class="btn btn--line" href="#portfolio">Ver trabajos</a>
       </div>
-      <ul class="hero__facts">
-        <li><strong>24 h</strong><span>vídeo corto</span></li>
-        <li><strong>3 días</strong><span>vídeo largo</span></li>
-        <li><strong>0 €</strong><span>primera prueba</span></li>
-      </ul>
     </div>
 
-    <div class="stage reveal" aria-hidden="true">
-      <div class="stage__scene" id="scene">
-        <div class="phone phone--back"><div class="phone__screen"><img src="videos/_WEB/videos/corto-dra-monica.jpg" alt=""></div></div>
-        <div class="phone phone--front"><div class="phone__screen"><video src="videos/_WEB/videos/corto-entregas.mp4" poster="videos/_WEB/videos/corto-entregas.jpg" muted loop playsinline autoplay preload="metadata"></video></div><span class="phone__notch"></span></div>
-        <div class="fl fl--a"><div class="fl__in"><span class="chip chip--ok">Entregado</span><div><b>Reel «3 hábitos»</b><small>en menos de 24 h</small></div></div></div>
-        <div class="fl fl--b"><div class="fl__in"><span class="fl__ic">▶</span><div><b>Hook + subtítulos</b><small>motion graphics a tu estilo</small></div></div></div>
-        <div class="fl fl--c"><div class="fl__in"><div class="tl"><i></i><i></i><i></i><i></i><i></i></div><small>Timeline · tu estilo guardado</small></div></div>
+    <div class="mon" id="mon" role="img" aria-label="Una toma de Luca sin editar a la que se le añaden color, subtítulos, una palabra gigante detrás de la cabeza y gráficos, hasta quedar terminada.">
+      <div class="scene" id="scene">
+        <div class="ly ly--toma" data-n="Tu toma"><div class="ly__c"><img src="img/hero-toma.webp" width="540" height="960" alt="" fetchpriority="high"><video id="heroVid" muted playsinline preload="none" tabindex="-1"></video></div></div>
+        <div class="ly ly--palabra" data-n="Palabra detrás"><span>Orden</span></div>
+        <div class="ly ly--luca" data-n="Tu recorte"><div class="ly__c"><img src="img/hero-luca.webp" width="540" height="960" alt=""></div></div>
+        <div class="ly ly--sub" data-n="Subtítulos"><p><i>y esto es</i><b>gracias al</b></p></div>
+        <div class="ly ly--card" data-n="Gráficos"><div class="gc"><i>este vídeo,</i><b>listo en 24 h</b><span class="gc__bar"><em></em></span></div></div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- MARQUEE -->
-<div class="mq3d" aria-hidden="true">
-<div class="marquee marquee--back" aria-hidden="true">
-  <div class="marquee__track">
-    <span>Tú grabas ✦ Nosotros editamos ✦ 24 h ✦ Tu estilo ✦ Prueba gratis ✦ Tú grabas ✦ Nosotros editamos ✦ 24 h ✦ Tu estilo ✦ Prueba gratis ✦ Tú grabas ✦ Nosotros editamos ✦ 24 h ✦ Tu estilo ✦ Prueba gratis ✦ </span>
-    <span>Tú grabas ✦ Nosotros editamos ✦ 24 h ✦ Tu estilo ✦ Prueba gratis ✦ Tú grabas ✦ Nosotros editamos ✦ 24 h ✦ Tu estilo ✦ Prueba gratis ✦ Tú grabas ✦ Nosotros editamos ✦ 24 h ✦ Tu estilo ✦ Prueba gratis ✦ </span>
-  </div>
-</div>
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span>Reels ✦ TikTok ✦ YouTube ✦ Shorts ✦ Motion graphics ✦ Subtítulos dinámicos ✦ Hooks ✦ B-roll ✦ Sonido ✦ Tendencias ✦ </span>
-    <span>Reels ✦ TikTok ✦ YouTube ✦ Shorts ✦ Motion graphics ✦ Subtítulos dinámicos ✦ Hooks ✦ B-roll ✦ Sonido ✦ Tendencias ✦ </span>
-  </div>
-</div>
-</div>
-
-<!-- PROBLEMA -->
-<section class="sec">
-  <div class="wrap">
-    <p class="eyebrow reveal">El problema</p>
-    <h2 class="reveal">Editar te quita el tiempo que necesitas para <em>crear.</em></h2>
-    <div class="cards3">
-      <article class="card reveal"><span class="card__n">01</span><h3>Falta de tiempo</h3><p>Cada vídeo son horas de edición que podrías dedicar a grabar, vender o hacer crecer tu proyecto.</p></article>
-      <article class="card reveal"><span class="card__n">02</span><h3>Falta de constancia</h3><p>Cuando la edición se acumula, las publicaciones se retrasan… o directamente dejas de subir.</p></article>
-      <article class="card reveal"><span class="card__n">03</span><h3>Calidad que no despega</h3><p>Sin las herramientas ni el oficio, tus vídeos no transmiten el nivel de lo que cuentas.</p></article>
+  <div class="wrap ed" id="ed">
+    <div class="ed__bar">
+      <button class="ed__play" id="edPlay" type="button">Pausar</button>
+      <output class="ed__time" id="edTime">00:00</output>
+      <p class="ed__state" id="edState">Así nos lo mandas</p>
+      <button class="ed__cap" id="edCap" type="button" aria-pressed="false">Separar capas</button>
+    </div>
+    <div class="ed__body">
+      <div class="ed__rows" id="edRows" aria-hidden="true"></div>
+      <div class="ed__over">
+        <input class="ed__range" id="edRange" type="range" min="0" max="1200" value="0" aria-label="Recorre la edición paso a paso">
+        <span class="ph" id="edPh" aria-hidden="true"></span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SISTEMA -->
-<section class="sec sec--alt" id="sistema">
-  <div class="wrap">
-    <p class="eyebrow reveal">Nuestro sistema</p>
-    <h2 class="reveal">Tu equipo de edición, <em>sin contratarlo.</em></h2>
-    <div class="pillars">
-      <article class="pillar reveal">
-        <div class="pillar__ic">◆</div>
-        <h3>Calidad profesional</h3>
-        <p>Ediciones cuidadas y dinámicas, con hook, ritmo, subtítulos, motion graphics y sonido trabajados al detalle.</p>
-      </article>
-      <article class="pillar reveal">
-        <div class="pillar__ic">↗</div>
-        <h3>Tendencias actuales</h3>
-        <p>Aplicamos los estilos y recursos que mejor funcionan en cada momento y en cada plataforma.</p>
-      </article>
-      <article class="pillar reveal">
-        <div class="pillar__ic">✎</div>
-        <h3>100 % personalizado</h3>
-        <p>Nada de plantillas genéricas. Creamos tu propio estilo a partir de tus referencias y lo mantenemos vídeo a vídeo.</p>
-      </article>
-    </div>
-    <div class="niches reveal">
-      <p>Especializados en creadores de</p>
-      <ul>
-        <li>Educación</li><li>Finanzas e inversión</li><li>Fitness</li><li>Desarrollo personal</li><li>Negocios</li><li>Tecnología</li><li>Formación</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section class="sec pf" id="portfolio">
+<!-- TRABAJOS -->
+<section class="sec" id="portfolio">
   <div class="wrap">
     <div class="sec__head">
-      <div>
-        <p class="eyebrow reveal">Portfolio</p>
-        <h2 class="reveal">Mira cómo <em>editamos.</em></h2>
-        <p class="pf__sub reveal">Fragmentos reales de vídeos editados para creadores y marcas. Pasa el ratón por encima para verlos y pulsa para verlos con sonido.</p>
-      </div>
-      <div class="tabs reveal" role="tablist">
-        <button class="tab is-on" data-filter="todos">Todos <span class="tab__n" id="nTodos"></span></button>
-        <button class="tab" data-filter="corto">Vídeo corto <span class="tab__n" id="nCorto"></span></button>
-        <button class="tab" data-filter="largo">Vídeo largo <span class="tab__n" id="nLargo"></span></button>
-      </div>
+      <h2 class="t js-t"><span class="it">Mira cómo</span> <span class="xl">editamos</span></h2>
+      <p class="sec__sub">Fragmentos de vídeos editados para creadores y marcas. <span id="pfHint">Pulsa uno para verlo con sonido.</span></p>
     </div>
-
-    <div id="pfFeatured" class="pf__feat reveal"></div>
-
-    <div class="pf__block" id="pfShortBlock">
-      <div class="pf__label"><span>Vídeo corto</span><small>Reels · TikTok · Shorts · 9:16</small></div>
-      <div class="pf__grid pf__grid--short" id="pfShort"></div>
-    </div>
-
-    <div class="pf__block" id="pfLongBlock">
-      <div class="pf__label"><span>Vídeo largo</span><small>YouTube · 16:9</small></div>
-      <div class="pf__grid pf__grid--long" id="pfLong"></div>
-    </div>
-
-    <div class="pf__cta reveal">
-      <p><b>¿Quieres ver tu vídeo aquí?</b> Mándanos un fragmento y te lo editamos gratis.</p>
-      <a class="btn btn--y js-wa" href="#">Quiero mi prueba gratis →</a>
-    </div>
+    <div id="pfFeat"></div>
+    <h3 class="pf__h">Vídeo corto <small>Reels, TikTok y Shorts</small></h3>
+    <div class="rail rail--short" id="pfShort"></div>
+    <h3 class="pf__h">Vídeo largo <small>YouTube</small></h3>
+    <div class="rail rail--long" id="pfLong"></div>
+    <noscript><p class="sec__sub">Activa JavaScript para ver los vídeos o míralos en <a href="https://www.instagram.com/luca_cardenas.edit/">Instagram</a>.</p></noscript>
   </div>
 </section>
 
-<!-- VISOR -->
-<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Reproductor de vídeo">
-  <button class="lb__x" id="lbClose" aria-label="Cerrar">✕</button>
-  <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="Anterior">‹</button>
-  <div class="lb__stage">
-    <video id="lbVideo" controls playsinline></video>
-    <div class="lb__meta"><span class="chip chip--ok" id="lbNicho"></span><b id="lbTitle"></b><small id="lbTags"></small></div>
-  </div>
-  <button class="lb__nav lb__nav--next" id="lbNext" aria-label="Siguiente">›</button>
-</div>
-
 <!-- TU SEMANA -->
-<section class="sec sec--light" id="tu-semana">
+<section class="sec sec--paper" id="tu-semana">
   <div class="wrap">
-    <p class="eyebrow eyebrow--dark reveal">Tu semana</p>
-    <h2 class="reveal">Así cambia tu semana <em>cuando delegas.</em></h2>
-    <div class="switch reveal">
-      <span class="switch__l" id="lblSolo">Editando tú</span>
-      <button class="switch__btn" id="weekSwitch" aria-label="Cambiar vista" aria-pressed="false"><i></i></button>
-      <span class="switch__l" id="lblUs">Con nosotros</span>
-      <small>← Toca el interruptor</small>
-    </div>
-    <div class="week reveal" id="week"></div>
+    <h2 class="t js-t"><span class="it">Así cambia tu semana</span> <span class="xl">cuando delegas</span></h2>
+    <dl class="tri">
+      <div><dt>Tiempo</dt><dd>Cada vídeo son horas de edición que podrías dedicar a grabar o a vender.</dd></div>
+      <div><dt>Constancia</dt><dd>Cuando la edición se acumula, publicas tarde o dejas de publicar.</dd></div>
+      <div><dt>Calidad</dt><dd>Lo que cuentas vale más de lo que parece en un vídeo mal montado.</dd></div>
+    </dl>
+    <fieldset class="seg" id="seg">
+      <legend class="vh">Compara la semana</legend>
+      <label><input type="radio" name="semana" value="solo" checked><span>Editas tú</span></label>
+      <label><input type="radio" name="semana" value="us"><span>Editamos nosotros</span></label>
+    </fieldset>
+    <ol class="week" id="week"></ol>
+    <p class="note">Ejemplo orientativo de una semana con vídeos cortos y uno largo.</p>
   </div>
 </section>
 
 <!-- CÓMO FUNCIONA -->
 <section class="sec" id="como-funciona">
   <div class="wrap">
-    <p class="eyebrow reveal">Cómo funciona</p>
-    <h2 class="reveal">Empezar es fácil y <em>sin riesgo.</em></h2>
-    <ol class="steps">
-      <li class="step reveal">
-        <span class="step__n">01</span>
-        <h3>Primer contacto</h3>
-        <p>Nos cuentas tu proyecto: qué publicas, dónde, qué objetivos tienes y qué estilo de edición buscas.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step__n">02</span>
-        <h3>Prueba gratis</h3>
-        <p>Nos pasas un vídeo o un fragmento y te lo editamos gratis, adaptado a tu estilo. Tú decides si te convence.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step__n">03</span>
-        <h3>Mes piloto</h3>
-        <p>Nos envías el crudo y nosotros organizamos, editamos y entregamos: <b>24 h</b> los vídeos cortos y <b>3 días</b> los largos.</p>
-      </li>
-      <li class="step reveal">
-        <span class="step__n">04</span>
-        <h3>Colaboración mensual</h3>
-        <p>Si los dos estamos contentos, seguimos cada mes. Cada entrega afina más tu estilo con tus correcciones.</p>
-      </li>
+    <h2 class="t js-t"><span class="it">Empiezas con</span> <span class="xl">una prueba gratis</span></h2>
+    <div class="strip" id="strip" aria-hidden="true"><i>hablamos</i><i>un vídeo</i><i>un mes</i><i>cada mes</i><span class="ph"></span></div>
+    <ol class="steps" id="steps">
+      <li><b class="n">1</b><h3>Contacto</h3><p>Nos cuentas qué publicas, dónde y qué estilo de edición buscas.</p></li>
+      <li><b class="n">2</b><h3>Prueba</h3><p>Nos pasas un vídeo o un fragmento y lo editamos gratis. Tú decides si te convence.</p></li>
+      <li><b class="n">3</b><h3>Mes piloto</h3><p>Nos mandas el material tal cual. Los cortos vuelven en 24 horas y los largos, en 3 días.</p></li>
+      <li><b class="n">4</b><h3>Cada mes</h3><p>Si los dos estamos contentos, seguimos. Tus correcciones se quedan guardadas para el siguiente vídeo.</p></li>
     </ol>
-
-    <div class="send reveal">
-      <div class="panel send__panel">
-        <div class="panel__head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><p>Envío de material</p></div>
-        <div class="send__file"><span class="send__ic">▶</span><div><b>crudo_video_07.mp4</b><small>2,4 GB · subido</small></div><span class="chip chip--ok">Recibido</span></div>
-        <div class="send__row"><span>Estilo</span><b>Tu estilo guardado</b></div>
-        <div class="send__row"><span>Plataforma</span><b>Reels · 9:16</b></div>
-        <div class="send__row"><span>Entrega</span><b>24 horas</b></div>
-      </div>
-      <div class="send__copy">
-        <h3>Envíalo como te sea más cómodo</h3>
-        <p>Recibimos y entregamos por <b>Google Drive</b>, <b>WeTransfer</b> o <b>WhatsApp</b>. Guardamos tus estilos, referencias y preferencias para que cada vídeo mantenga tu identidad.</p>
-        <ul class="ticks">
-          <li>Tu estilo y referencias, siempre guardados</li>
-          <li>Formato adaptado a cada plataforma</li>
-          <li>Revisiones hasta que quede como buscas</li>
-        </ul>
-      </div>
+    <div class="send">
+      <p class="send__t"><span class="it">Manda el material por</span> <b>Google Drive</b>, <b>WeTransfer</b> <span class="it">o</span> <b>WhatsApp</b></p>
+      <p>No hace falta que ordenes nada: silencios, repeticiones y tomas malas incluidas. El plazo empieza a contar cuando lo tenemos todo.</p>
     </div>
   </div>
 </section>
 
-<!-- PACKS -->
-<section class="sec sec--alt">
-  <div class="wrap packs">
-    <div class="reveal">
-      <p class="eyebrow">Packs mensuales</p>
-      <h2>Más vídeos, <em>mejor precio.</em></h2>
-      <p class="lead">Cada presupuesto se hace a medida según el número de vídeos, la duración y el estilo. Sobre ese precio, cuanto más volumen, más ahorras.</p>
-      <a class="btn btn--y js-wa" href="#">Pide tu presupuesto →</a>
+<!-- SISTEMA -->
+<section class="sec sec--paper" id="sistema">
+  <div class="wrap duo">
+    <div>
+      <h2 class="t js-t"><span class="it">Tu equipo de edición</span> <span class="xl">sin contratarlo</span></h2>
+      <dl class="rows">
+        <div><dt>Calidad profesional</dt><dd>Hook, ritmo, subtítulos, motion graphics y sonido trabajados al detalle.</dd></div>
+        <div><dt>Al día</dt><dd>Los recursos que mejor funcionan ahora en cada plataforma.</dd></div>
+        <div><dt>Hecho para ti</dt><dd>Sin plantillas genéricas. Creamos tu estilo con tus referencias y lo mantenemos vídeo a vídeo.</dd></div>
+      </dl>
     </div>
-    <div class="packs__grid reveal">
-      <div class="pk"><b>5</b><span>vídeos</span><em>−5 %</em></div>
-      <div class="pk"><b>10</b><span>vídeos</span><em>−10 %</em></div>
-      <div class="pk"><b>20</b><span>vídeos</span><em>−15 %</em></div>
-      <div class="pk pk--y"><b>+20</b><span>vídeos</span><em>−20 %</em></div>
+    <div class="nich">
+      <p class="it">Para creadores de</p>
+      <ul id="nich"><li>Educación</li><li>Finanzas</li><li>Fitness</li><li>Desarrollo personal</li><li>Negocios</li><li>Tecnología</li><li>Formación</li></ul>
     </div>
   </div>
 </section>
 
-<!-- CTA FINAL -->
-<section class="cta">
-  <div class="ring" aria-hidden="true"><div class="ring__in" id="ring"></div></div>
-  <div class="wrap cta__in reveal">
-    <h2>Tu próximo vídeo, editado <em>gratis.</em></h2>
-    <p>Mándanos un vídeo o un fragmento y te enseñamos de lo que somos capaces. Sin compromiso.</p>
-    <a class="btn btn--dark js-wa" href="#">Hablemos por WhatsApp →</a>
+<!-- PRECIOS -->
+<section class="sec" id="precios">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="t js-t"><span class="it">Más vídeos,</span> <span class="xl">mejor precio</span></h2>
+      <p class="sec__sub">El presupuesto se hace a medida: número de vídeos, duración y estilo. Sobre ese precio, cada pack mensual lleva su descuento.</p>
+    </div>
+    <ul class="packs" id="packs">
+      <li data-c="5"><b>5 vídeos</b><span class="pk" aria-hidden="true"></span><strong>−5 %</strong></li>
+      <li data-c="10"><b>10 vídeos</b><span class="pk" aria-hidden="true"></span><strong>−10 %</strong></li>
+      <li data-c="20"><b>20 vídeos</b><span class="pk" aria-hidden="true"></span><strong>−15 %</strong></li>
+      <li data-c="28"><b>Más de 20</b><span class="pk" aria-hidden="true"></span><strong>−20 %</strong></li>
+    </ul>
+    <a class="btn js-wa" data-msg="Hola Luca, he visto tu web y me gustaría pedir un presupuesto de edición." href="https://wa.me/34645924696" target="_blank" rel="noopener noreferrer">Pide tu presupuesto</a>
   </div>
 </section>
+
+<!-- RESULTADOS: aparece sola cuando haya testimonios en config.js -->
+<section class="sec sec--paper" id="resultados" hidden>
+  <div class="wrap">
+    <h2 class="t"><span class="it">Lo que dicen</span> <span class="xl">los creadores</span></h2>
+    <div class="testis" id="testis"></div>
+  </div>
+</section>
+
+<!-- DUDAS -->
+<section class="sec sec--paper" id="dudas">
+  <div class="wrap duo duo--faq">
+    <h2 class="t js-t"><span class="it">Dudas</span> <span class="xl">rápidas</span></h2>
+    <div class="faq">
+      <details><summary>¿Qué incluye la prueba gratis?</summary><p>Editamos un vídeo tuyo, o un fragmento, adaptado a tu estilo. No te compromete a nada.</p></details>
+      <details><summary>¿Cuánto tardáis?</summary><p>Los vídeos cortos, 24 horas como máximo. Los largos, 3 días como máximo. Contamos desde que tenemos todo el material.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende del número de vídeos, su duración y el estilo. Cuéntanos qué publicas y te pasamos el presupuesto antes de empezar.</p></details>
+      <details><summary>¿Podéis seguir un estilo que ya me gusta?</summary><p>Sí. Mándanos vídeos de referencia y partimos de ahí: ritmo, subtítulos, color y sonido.</p></details>
+      <details><summary>¿Y si quiero cambios?</summary><p>Nos los dices al recibir el vídeo. Los aplicamos y los guardamos para que el siguiente ya salga así.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="fin" id="fin">
+  <div class="wrap fin__in">
+    <h2><span class="it">Tu próximo vídeo, editado</span> <span class="fin__w" id="finW">gratis</span></h2>
+    <div class="fin__copy">
+      <p>Mándanos un vídeo o un fragmento y mira cómo queda.</p>
+      <a class="btn js-wa" href="https://wa.me/34645924696" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+    </div>
+    <img class="fin__luca" id="finL" src="img/hero-luca.webp" width="540" height="960" alt="Luca Cárdenas" loading="lazy">
+  </div>
+</section>
+</main>
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <a href="#top" class="logo">LUCA<span>●</span>CÁRDENAS</a>
-    <p>© <span id="year"></span> Luca Cárdenas · Editor de vídeos</p>
-    <nav class="foot__legal">
+    <a href="#inicio" class="logo">Luca Cárdenas</a>
+    <nav aria-label="Redes">
+      <a class="js-ig" href="https://www.instagram.com/luca_cardenas.edit/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="js-tt" href="https://www.tiktok.com/@viralstudio112" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a class="js-wa" href="https://wa.me/34645924696" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </nav>
+    <nav aria-label="Información legal">
       <a href="aviso-legal.html">Aviso legal</a>
       <a href="privacidad.html">Privacidad</a>
       <a href="cookies.html">Cookies</a>
     </nav>
-    <nav>
-      <a class="js-ig" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a class="js-tt" href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
-      <a class="js-wa" href="#">WhatsApp</a>
-    </nav>
   </div>
 </footer>
 
-<script src="config.js?v=9"></script>
-<script src="main.js?v=9"></script>
-<script src="fx.js?v=9"></script>
+<dialog class="lb" id="lb" aria-label="Reproductor de vídeo">
+  <div class="lb__in">
+    <video id="lbVideo" controls playsinline></video>
+    <div class="lb__bar">
+      <button type="button" id="lbPrev">Anterior</button>
+      <p><b id="lbTitle"></b><span id="lbTags"></span></p>
+      <button type="button" id="lbNext">Siguiente</button>
+    </div>
+  </div>
+  <button class="lb__x" type="button" id="lbClose">Cerrar</button>
+</dialog>
+
+<script src="config.js?v=20"></script>
+<script src="main.js?v=20"></script>
+<script src="fx.js?v=20"></script>
 </body>
 </html>

@@ -18,26 +18,27 @@ window.SITE = {
      - tipo:    "corto" (vertical 9:16) o "largo" (horizontal 16:9)
      - tags:    (opcional) qué se hizo en la edición
      - destacado: true en UNO para ponerlo grande arriba (con "descripcion")
-     Mientras la lista esté vacía, se muestran huecos de ejemplo. */
+     */
   videos: [
-    { src: "videos/_WEB/videos/corto-entregas.mp4", poster: "videos/_WEB/videos/corto-entregas.jpg", titulo: "Vídeo de marca personal", nicho: "Marca personal", tipo: "corto", tags: ["Hook", "Subtítulos", "Motion graphics"] },
-    { src: "videos/_WEB/videos/corto-ortodoncia.mp4", poster: "videos/_WEB/videos/corto-ortodoncia.jpg", titulo: "3 hábitos de ortodoncia", nicho: "Salud", tipo: "corto", tags: ["Títulos animados", "Gráficos", "Subtítulos"] },
-    { src: "videos/_WEB/videos/largo-trading-hook.mp4", poster: "videos/_WEB/videos/largo-trading-hook.jpg", titulo: "Hook con motion graphics", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "Datos animados", "Subtítulos"], destacado: true, descripcion: "Hook de un vídeo de YouTube de trading: los datos clave cobran vida con gráficos animados para atrapar al espectador desde el segundo uno." },
-    { src: "videos/_WEB/videos/corto-hector.mp4", poster: "videos/_WEB/videos/corto-hector.jpg", titulo: "Promo de productor digital", nicho: "Negocios", tipo: "corto", tags: ["Gráficos", "Ritmo", "Color"] },
-    { src: "videos/_WEB/videos/corto-dra-monica.mp4", poster: "videos/_WEB/videos/corto-dra-monica.jpg", titulo: "Blanqueamiento dental", nicho: "Salud", tipo: "corto", tags: ["Subtítulos", "Gráficos", "Ritmo"] },
-    { src: "videos/_WEB/videos/largo-trading-riqueza.mp4", poster: "videos/_WEB/videos/largo-trading-riqueza.jpg", titulo: "YouTube de trading", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "B-roll", "Subtítulos"] },
-    { src: "videos/_WEB/videos/corto-analisis.mp4", poster: "videos/_WEB/videos/corto-analisis.jpg", titulo: "Análisis táctico", nicho: "Deportes", tipo: "corto", tags: ["Motion graphics", "Análisis animado"] },
-    { src: "videos/_WEB/videos/corto-pantera.mp4", poster: "videos/_WEB/videos/corto-pantera.jpg", titulo: "Anuncio de vlog", nicho: "Música", tipo: "corto", tags: ["Gráficos", "Tipografía animada"] },
-    { src: "videos/_WEB/videos/largo-trading-fomo.mp4", poster: "videos/_WEB/videos/largo-trading-fomo.jpg", titulo: "Vídeo sobre el FOMO", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "Gráficos", "Subtítulos"] },
-    { src: "videos/_WEB/videos/corto-rale11.mp4", poster: "videos/_WEB/videos/corto-rale11.jpg", titulo: "Consejo de creador", nicho: "Desarrollo personal", tipo: "corto", tags: ["Subtítulos", "Gráficos"] },
-    { src: "videos/_WEB/videos/corto-resultados.mp4", poster: "videos/_WEB/videos/corto-resultados.jpg", titulo: "Resultados de la jornada", nicho: "Deportes", tipo: "corto", tags: ["Gráficos", "Tipografía"] },
-    { src: "videos/_WEB/videos/largo-promo-luca.mp4", poster: "videos/_WEB/videos/largo-promo-luca.jpg", titulo: "Promo con motion graphics", nicho: "Motion graphics", tipo: "largo", tags: ["Motion graphics", "Animación UI"] },
+    { src: "videos/_WEB/videos/corto-entregas.mp4", poster: "img/corto-entregas.webp", titulo: "Vídeo de marca personal", nicho: "Marca personal", tipo: "corto", tags: ["Hook", "Subtítulos", "Motion graphics"] },
+    { src: "videos/_WEB/videos/corto-ortodoncia.mp4", poster: "img/corto-ortodoncia.webp", titulo: "3 hábitos de ortodoncia", nicho: "Salud", tipo: "corto", tags: ["Títulos animados", "Gráficos", "Subtítulos"] },
+    { src: "videos/_WEB/videos/largo-trading-hook.mp4", poster: "img/largo-trading-hook.webp", titulo: "Hook con motion graphics", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "Datos animados", "Subtítulos"], destacado: true, descripcion: "Hook de un vídeo de YouTube de trading: los datos clave cobran vida con gráficos animados para atrapar al espectador desde el segundo uno." },
+    { src: "videos/_WEB/videos/corto-hector.mp4", poster: "img/corto-hector.webp", titulo: "Promo de productor digital", nicho: "Negocios", tipo: "corto", tags: ["Gráficos", "Ritmo", "Color"] },
+    { src: "videos/_WEB/videos/corto-dra-monica.mp4", poster: "img/corto-dra-monica.webp", titulo: "Blanqueamiento dental", nicho: "Salud", tipo: "corto", tags: ["Subtítulos", "Gráficos", "Ritmo"] },
+    { src: "videos/_WEB/videos/largo-trading-riqueza.mp4", poster: "img/largo-trading-riqueza.webp", titulo: "YouTube de trading", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "B-roll", "Subtítulos"] },
+    { src: "videos/_WEB/videos/corto-analisis.mp4", poster: "img/corto-analisis.webp", titulo: "Análisis táctico", nicho: "Deportes", tipo: "corto", tags: ["Motion graphics", "Análisis animado"] },
+    { src: "videos/_WEB/videos/corto-pantera.mp4", poster: "img/corto-pantera.webp", titulo: "Anuncio de vlog", nicho: "Música", tipo: "corto", tags: ["Gráficos", "Tipografía animada"] },
+    { src: "videos/_WEB/videos/largo-trading-fomo.mp4", poster: "img/largo-trading-fomo.webp", titulo: "Vídeo sobre el FOMO", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "Gráficos", "Subtítulos"] },
+    { src: "videos/_WEB/videos/corto-rale11.mp4", poster: "img/corto-rale11.webp", titulo: "Consejo de creador", nicho: "Desarrollo personal", tipo: "corto", tags: ["Subtítulos", "Gráficos"] },
+    { src: "videos/_WEB/videos/corto-resultados.mp4", poster: "img/corto-resultados.webp", titulo: "Resultados de la jornada", nicho: "Deportes", tipo: "corto", tags: ["Gráficos", "Tipografía"] },
+    { src: "videos/_WEB/videos/largo-promo-luca.mp4", poster: "img/largo-promo-luca.webp", titulo: "Promo con motion graphics", nicho: "Motion graphics", tipo: "largo", tags: ["Motion graphics", "Animación UI"] },
   ],
 
   /* TESTIMONIOS / RESULTADOS (solo reales)
      - nombre, nicho, texto
      - video: (opcional) ruta a un vídeo-testimonio
-     Mientras esté vacía, se muestra un hueco reservado. */
+     La sección «Lo que dicen los creadores» aparece sola en la web
+     en cuanto haya al menos uno. */
   testimonios: [
     // { nombre: "Nombre", nicho: "Fitness", texto: "Desde que delego la edición publico 3 veces más.", video: "" },
   ],

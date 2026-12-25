@@ -1,1 +1,96 @@
-!function(){const e=(e,t=document)=>t.querySelector(e),t=(e,t=document)=>[...t.querySelectorAll(e)],n=matchMedia("(prefers-reduced-motion: reduce)").matches,r=matchMedia("(hover:hover) and (pointer:fine)").matches,i=innerWidth<760,o=(e,t,n)=>Math.min(n,Math.max(t,e)),a=e(".hero h1");if(a){let t=0;(e=>{[...e.childNodes].forEach(e=>{if(3===e.nodeType){const n=document.createDocumentFragment();e.textContent.split(/(\s+)/).forEach(e=>{if(!e)return;if(/^\s+$/.test(e))return void n.appendChild(document.createTextNode(e));const r=document.createElement("span");r.className="w",r.textContent=e,r.style.setProperty("--i",t++),n.appendChild(r)}),e.replaceWith(n)}else"EM"===e.nodeName&&(e.classList.add("w"),e.style.setProperty("--i",t++))})})(a),requestAnimationFrame(()=>requestAnimationFrame(()=>e(".hero").classList.add("is-ready")))}const s=e("#progress"),c=()=>{const e=document.documentElement.scrollHeight-innerHeight;s&&(s.style.transform=`scaleX(${e>0?scrollY/e:0})`),function(){if(!y||n)return;const e=y.getBoundingClientRect(),t=o((e.top-.25*innerHeight)/(.65*innerHeight),0,1);y.style.setProperty("--p",t.toFixed(3))}()};if(r&&!n){const e=document.createElement("div");e.className="spot",document.body.appendChild(e),addEventListener("pointermove",t=>{e.style.setProperty("--mx",t.clientX+"px"),e.style.setProperty("--my",t.clientY+"px"),e.classList.add("is-on")},{passive:!0}),document.addEventListener("pointerleave",()=>e.classList.remove("is-on"))}const l=e(".stage"),d=e("#scene");let p=0,m=0,h=0,f=0,v=!0;if(l&&d&&!n){r&&(e(".hero").addEventListener("pointermove",e=>{const t=l.getBoundingClientRect();p=o((e.clientX-(t.left+t.width/2))/t.width,-1,1),m=o((e.clientY-(t.top+t.height/2))/t.height,-1,1)},{passive:!0}),e(".hero").addEventListener("pointerleave",()=>{p=0,m=0})),new IntersectionObserver(e=>{v=e[0].isIntersecting}).observe(l),l.classList.add("is-live");const t=performance.now();!function e(n){if(requestAnimationFrame(e),!v)return;const i=(n-t)/1e3,a=r?0:.6*Math.sin(.5*i),s=r?0:.3*Math.cos(.4*i);h+=.06*((p||a)-h),f+=.06*((m||s)-f);const c=o(scrollY/600,0,1);d.style.setProperty("--ry",(22*h-14+18*c).toFixed(2)+"deg"),d.style.setProperty("--rx",(6-14*f+10*c).toFixed(2)+"deg")}(t)}const g=e("#heroGL");if(g&&!n){const e=g.getContext("webgl",{antialias:!1,alpha:!0,premultipliedAlpha:!1});if(e){const t="\n        attribute vec2 a; uniform float t; uniform vec2 m; uniform float asp; uniform float dpr;\n        varying float vA;\n        void main(){\n          float x=a.x, z=a.y;\n          float y=sin(x*.38+t*.9)*.55+cos(z*.55+t*.7)*.45+sin((x+z)*.22+t*.4)*.35;\n          float d=length(vec2(x,z)-vec2(m.x*9.,m.y*-4.));\n          y+=exp(-d*d*.08)*.9*sin(d*1.4-t*3.);\n          // rotación con el ratón\n          float yaw=m.x*.18, c=cos(yaw), s=sin(yaw);\n          vec3 p=vec3(c*x-s*z, y, s*x+c*z);\n          p+=vec3(0.,-3.1,-12.);\n          float pit=.32+m.y*.05, cp=cos(pit), sp=sin(pit);\n          p=vec3(p.x, cp*p.y-sp*p.z, sp*p.y+cp*p.z);\n          float f=1.9;\n          gl_Position=vec4(p.x*f/asp, p.y*f, 0., -p.z);\n          gl_PointSize=clamp(30./-p.z,1.,6.)*dpr;\n          vA=clamp(1.-(-p.z-6.)/16.,0.,1.)*(.35+.65*smoothstep(-.8,1.2,y));\n        }",n="\n        precision mediump float; varying float vA;\n        void main(){ vec2 c=gl_PointCoord-.5; float r=dot(c,c); if(r>.25) discard;\n          gl_FragColor=vec4(1.,.84,.04, vA*(1.-r*4.)*.7); }",o=(t,n)=>{const r=e.createShader(t);return e.shaderSource(r,n),e.compileShader(r),r},a=e.createProgram();if(e.attachShader(a,o(e.VERTEX_SHADER,t)),e.attachShader(a,o(e.FRAGMENT_SHADER,n)),e.linkProgram(a),e.getProgramParameter(a,e.LINK_STATUS)){e.useProgram(a);const t=i?70:130,n=i?36:60,o=new Float32Array(t*n*2);let s=0;for(let e=0;e<t;e++)for(let r=0;r<n;r++)o[s++]=30*(e/(t-1)-.5),o[s++]=16*(r/(n-1)-.5);e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,o,e.STATIC_DRAW);const c=e.getAttribLocation(a,"a");e.enableVertexAttribArray(c),e.vertexAttribPointer(c,2,e.FLOAT,!1,0,0);const l=t=>e.getUniformLocation(a,t),d=l("t"),p=l("m"),m=l("asp"),h=l("dpr");e.enable(e.BLEND),e.blendFunc(e.SRC_ALPHA,e.ONE);const f=Math.min(devicePixelRatio||1,1.5),v=()=>{g.width=g.clientWidth*f,g.height=g.clientHeight*f,e.viewport(0,0,g.width,g.height)};v(),addEventListener("resize",v);let u=0,y=0,x=0,E=0,A=!0;r&&addEventListener("pointermove",e=>{u=e.clientX/innerWidth*2-1,y=e.clientY/innerHeight*2-1},{passive:!0}),new IntersectionObserver(e=>{A=e[0].isIntersecting}).observe(g);const L=performance.now();!function r(i){requestAnimationFrame(r),A&&!document.hidden&&(x+=.04*(u-x),E+=.04*(y-E),e.clearColor(0,0,0,0),e.clear(e.COLOR_BUFFER_BIT),e.uniform1f(d,(i-L)/1e3),e.uniform2f(p,x,E),e.uniform1f(m,g.width/g.height),e.uniform1f(h,f),e.drawArrays(e.POINTS,0,t*n))}(L),g.classList.add("is-on")}}}const u=(e,t)=>{e.dataset.tilt="";const n=document.createElement("span");n.className="glare",e.appendChild(n),e.addEventListener("pointermove",n=>{const r=e.getBoundingClientRect(),i=(n.clientX-r.left)/r.width,o=(n.clientY-r.top)/r.height;e.classList.add("is-tilt"),e.style.transform=`perspective(900px) rotateX(${((.5-o)*t).toFixed(2)}deg) rotateY(${((i-.5)*t).toFixed(2)}deg) translateZ(10px)`,e.style.setProperty("--gx",100*i+"%"),e.style.setProperty("--gy",100*o+"%")}),e.addEventListener("pointerleave",()=>{e.classList.remove("is-tilt"),e.style.transform=""})};r&&!n&&(t(".pv:not([data-tilt])").forEach(e=>u(e,12)),t(".card,.pillar,.step,.pk").forEach(e=>{e.hasAttribute("data-tilt")||u(e,10)}));const y=e(".ft");addEventListener("scroll",c,{passive:!0}),c(),r&&!n&&t(".btn--y,.btn--dark").forEach(e=>{e.addEventListener("pointermove",t=>{const n=e.getBoundingClientRect();e.style.transform=`translate(${.18*(t.clientX-n.left-n.width/2)}px,${.3*(t.clientY-n.top-n.height/2)}px)`}),e.addEventListener("pointerleave",()=>{e.style.transform=""})});const x=e("#ring");if(x){const e="PRUEBA GRATIS ✦ EDICIÓN EN 24 H ✦ ".split(""),t=i?46:66,n=Math.round(e.length*t/(2*Math.PI));e.forEach((t,r)=>{const i=document.createElement("span");i.textContent=t,i.style.transform=`rotateY(${360/e.length*r}deg) translateZ(${n}px)`,x.appendChild(i)})}}();
+/* Portada: una toma sin editar que se va editando, en 3D y con línea de tiempo */
+(function () {
+  "use strict";
+  const $ = q => document.querySelector(q);
+  const mon = $("#mon"), scene = $("#scene"), range = $("#edRange"), ph = $("#edPh"), playB = $("#edPlay"), capB = $("#edCap"), vid = $("#heroVid");
+  if (!mon) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const L = {}; ["toma", "palabra", "luca", "sub", "card"].forEach(k => { L[k] = $(".ly--" + k); });
+  const M = innerWidth < 700 ? .62 : 1;
+  const T = 12, END = 7.6, V0 = 7.24; // segundos de la línea, inicio del resultado y punto del vídeo real
+  const ROWS = [
+    ["Gráficos", [["tarjeta", 5.7, 7.5, "Gráficos"]]],
+    ["Texto", [["subtítulo", 1.9, 3.5, "Subtítulos"], ["palabra detrás", 3.6, 5.6, "Texto detrás de ti"]]],
+    ["Color", [["corrección de color", 1, END, "Color"]]],
+    ["Vídeo", [["tu toma", 0, END, "Así nos lo mandas", 1], ["resultado", END, T, "Así te lo devolvemos"]]],
+  ];
+  const clips = [];
+  const NS = "http://www.w3.org/2000/svg";
+  ROWS.forEach(([n, cs]) => {
+    const row = document.createElement("div"), lane = document.createElement("div"), lab = document.createElement("span");
+    row.className = "row"; lab.textContent = n;
+    cs.forEach(([t, a, b, s, raw]) => {
+      const c = document.createElement("span"); c.className = "clip" + (raw ? " clip--raw" : ""); c.textContent = t;
+      c.style.setProperty("--a", a / T * 100 + "%"); c.style.setProperty("--w", (b - a) / T * 100 + "%");
+      lane.append(c); clips.push({ c, a, b, s });
+    });
+    row.append(lab, lane); $("#edRows").append(row);
+  });
+  { // onda de sonido
+    const row = document.createElement("div"), lane = document.createElement("div"), lab = document.createElement("span"), s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
+    row.className = "row"; lab.textContent = "Sonido"; s.setAttribute("viewBox", "0 0 400 24"); s.setAttribute("preserveAspectRatio", "none");
+    let d = ""; for (let i = 0; i < 200; i++) { const e = Math.abs(Math.sin(i * .21) * Math.sin(i * .047 + 1)) * 9 * (.5 + .5 * Math.abs(Math.sin(i * 1.7))) + .8; d += "M" + (i * 2 + 1) + " " + (12 - e).toFixed(1) + "V" + (12 + e).toFixed(1); }
+    p.setAttribute("d", d); p.setAttribute("stroke", "currentColor"); p.setAttribute("stroke-width", "1"); s.append(p); lane.append(s); row.append(lab, lane); $("#edRows").append(row);
+  }
+  const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const out = x => 1 - Math.pow(1 - x, 3);
+  let t = calm ? 4.4 : 0, playing = !calm, apart = false, k = 0, rx = 4, ry = -16, mx = 0, my = 0, vis = true, last = 0, raf = 0, ready = false, hold = 0;
+
+  const place = (el, z, flat) => { el.style.setProperty("--z", z.toFixed(1) + "px"); el.style.setProperty("--s", flat ? (1 - z / 1400).toFixed(4) : 1); };
+  const show = (el, a, b, y, bl, sc) => {
+    let o = out(cl((t - a) / .5)), x = cl((t - b + .18) / .18), n = o * (1 - x);
+    if (apart) { o = 1; x = 0; n = 1; }
+    const s = el.style;
+    s.setProperty("--o", n.toFixed(3)); s.setProperty("--y0", ((1 - o) * y - x * 14).toFixed(1) + "px");
+    s.setProperty("--b", ((1 - o) * bl + x * 5).toFixed(1) + "px"); if (sc) s.setProperty("--sc", (1 + (1 - o) * (sc - 1)).toFixed(3));
+  };
+  function paint() {
+    const fin = t >= END && !apart, g = apart ? 1 : out(cl((t - 1) / .7));
+    scene.classList.toggle("is-final", fin && ready);
+    // sin editar: apagado y algo verdoso; con color: tal cual
+    scene.style.setProperty("--grade", g > .99 ? "none" : "saturate(" + (.5 + .5 * g).toFixed(2) + ") contrast(" + (.8 + .2 * g).toFixed(2) + ") brightness(" + (.86 + .14 * g).toFixed(2) + ") hue-rotate(" + ((1 - g) * 12).toFixed(1) + "deg)");
+    scene.style.setProperty("--zoom", (1 + .07 * (1 - out(cl(t / 1.6))) + .04 * cl((t - 2) / 5)).toFixed(4));
+    show(L.palabra, 3.6, 5.6, 26, 12, 1.22); show(L.sub, 1.9, 3.5, 18, 8); show(L.card, 5.7, 7.5, 24, 10);
+    L.card.style.setProperty("--f", apart ? 1 : out(cl((t - 6) / 1.1)).toFixed(3));
+    L.luca.style.opacity = fin ? 0 : 1;
+    [["toma", 0, -170 * M], ["palabra", 34, 0], ["luca", 70, 150 * M], ["sub", 120, 290 * M], ["card", 120, 400 * M]].forEach(([n, a, b]) => { place(L[n], a + (b - a) * k, true); L[n].style.setProperty("--lab", k.toFixed(2)); });
+    L.card.style.setProperty("--y0", k > .02 ? (k * 64 * M).toFixed(1) + "px" : L.card.style.getPropertyValue("--y0"));
+    scene.style.setProperty("--tx", (k * (M < 1 ? 34 : 70)).toFixed(1) + "px"); scene.style.setProperty("--ss", (1 - k * (M < 1 ? .28 : .1)).toFixed(3));
+    scene.style.setProperty("--rx", rx.toFixed(2) + "deg"); scene.style.setProperty("--ry", ry.toFixed(2) + "deg");
+    ph.style.setProperty("--p", (t / T).toFixed(4));
+    if (document.activeElement !== range || playing) range.value = Math.round(t * 100);
+    $("#edTime").textContent = "00:" + String(Math.floor(t)).padStart(2, "0");
+    let st = clips[4].s; clips.forEach(c => { const on = t >= c.a && t < c.b + (c.b === T ? 1 : 0); c.c.classList.toggle("is-on", on); });
+    const act = clips.filter(c => t >= c.a && t < c.b + (c.b === T ? 1 : 0)); if (act.length) st = act[0].s;
+    if (apart) st = "Capa a capa";
+    if ($("#edState").textContent !== st) { $("#edState").textContent = st; range.setAttribute("aria-valuetext", st); }
+  }
+  const load = () => { if (vid.src) return; vid.src = "videos/_WEB/videos/corto-entregas.mp4"; vid.preload = "auto"; vid.addEventListener("loadeddata", () => { ready = true; vid.currentTime = V0; }, { once: true }); vid.load(); };
+  const sync = () => { // el resultado es el vídeo real
+    if (t >= END && ready && !apart) {
+      if (playing) { if (vid.paused) { vid.currentTime = V0 + t - END; vid.play().catch(() => {}); } }
+      else { if (!vid.paused) vid.pause(); const w = V0 + t - END; if (Math.abs(vid.currentTime - w) > .05 && !vid.seeking) vid.currentTime = w; }
+    } else if (!vid.paused) vid.pause();
+  };
+  function loop(now) {
+    raf = 0;
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (playing && !apart) { t += dt; if (t > 1.5) load(); if (t >= T) { t = T; hold += dt; if (hold > .7) { t = 0; hold = 0; } } }
+    k += ((apart ? 1 : 0) - k) * Math.min(1, dt * 6);
+    const sway = calm ? 0 : Math.sin(now / 2600), tx = apart ? 8 - my * 6 : 4 - my * 8, ty = apart ? -44 + mx * 16 : -15 + mx * 16 + sway * 4;
+    const e = Math.min(1, dt * 5); rx += (tx - rx) * e; ry += (ty - ry) * e;
+    sync(); paint(); go();
+  }
+  const moving = () => playing || Math.abs((apart ? 1 : 0) - k) > .002 || !calm;
+  function go() { if (!raf && vis && !document.hidden && moving()) raf = requestAnimationFrame(loop); }
+  const setPlay = v => { playing = v; playB.textContent = v ? "Pausar" : "Reproducir"; if (v && t >= T) t = 0; last = performance.now(); if (!v) sync(); go(); };
+  playB.addEventListener("click", () => { if (apart) cap(false); setPlay(!playing); });
+  const cap = v => { apart = v; capB.setAttribute("aria-pressed", v); capB.textContent = v ? "Juntar capas" : "Separar capas"; last = performance.now(); go(); paint(); };
+  capB.addEventListener("click", () => cap(!apart));
+  range.addEventListener("input", () => { if (apart) cap(false); if (playing) setPlay(false); load(); t = +range.value / 100; sync(); paint(); });
+  if (matchMedia("(hover:hover)").matches) $(".hero").addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { last = performance.now(); go(); } else if (!vid.paused) vid.pause(); }).observe(mon);
+  document.addEventListener("visibilitychange", () => { last = performance.now(); if (document.hidden) vid.pause(); else go(); });
+  playB.textContent = playing ? "Pausar" : "Reproducir";
+  paint(); go();
+})();

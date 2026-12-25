@@ -1,181 +1,173 @@
 (function () {
+  "use strict";
+  // no dejar que otra web muestre esta dentro de un marco
+  if (window.top !== window.self) { document.documentElement.hidden = true; try { window.top.location = window.location.href; } catch (e) { /* bloqueado */ } }
+
   const S = window.SITE || {};
   const $ = (q, c = document) => c.querySelector(q);
   const $$ = (q, c = document) => [...c.querySelectorAll(q)];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mouse = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  // crea elementos sin usar nunca HTML en texto (evita inyecciones)
+  const h = (tag, props, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v == null || v === false) continue;
+      if (k in el && k !== "list") el[k] = v; else el.setAttribute(k, v);
+    }
+    el.append(...kids.filter(k => k != null));
+    return el;
+  };
+  const safe = u => /^https:\/\//.test(u || "") ? u : null;
 
-  // ---------- enlaces ----------
-  const wa = "https://wa.me/" + (S.whatsapp || "") + "?text=" + encodeURIComponent(S.whatsappMsg || "");
-  $$(".js-wa").forEach(a => { a.href = wa; a.target = "_blank"; a.rel = "noopener noreferrer"; });
-  $$(".js-ig").forEach(a => (a.href = S.instagram || "#"));
-  $$(".js-tt").forEach(a => (a.href = S.tiktok || "#"));
-  $("#year").textContent = new Date().getFullYear();
+  /* enlaces */
+  const num = String(S.whatsapp || "").replace(/\D/g, "");
+  if (num) $$(".js-wa").forEach(a => { a.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(a.dataset.msg || S.whatsappMsg || ""); });
+  if (safe(S.instagram)) $$(".js-ig").forEach(a => { a.href = S.instagram; });
+  if (safe(S.tiktok)) $$(".js-tt").forEach(a => { a.href = S.tiktok; });
 
-  // ---------- nav al hacer scroll ----------
-  const nav = $(".nav");
-  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 20);
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  /* cabecera y menú */
+  const nav = $("#nav"), mb = $("#menuBtn");
+  const menu = on => { nav.classList.toggle("is-open", on); mb.setAttribute("aria-expanded", on); mb.textContent = on ? "Cerrar" : "Menú"; };
+  mb.addEventListener("click", () => menu(!nav.classList.contains("is-open")));
+  $("#menu").addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("is-open")) { menu(false); mb.focus(); } });
 
-  // ---------- portfolio ----------
-  const esc = t => String(t || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  /* trabajos */
   const all = (S.videos || []).filter(v => v && v.src);
   const feat = all.find(v => v.destacado) || all.find(v => v.tipo === "largo");
-  const shorts = all.filter(v => v.tipo !== "largo");
-  const longs = all.filter(v => v.tipo === "largo" && v !== feat);
-  const order = [feat, ...shorts, ...longs].filter(Boolean); // orden del visor
-  const canHover = window.matchMedia("(hover:hover)").matches;
-  if (!canHover) $(".pf__sub").textContent = "Fragmentos reales de vídeos editados para creadores y marcas. Se reproducen solos; toca uno para verlo con sonido.";
-
-  $("#nTodos").textContent = all.length;
-  $("#nCorto").textContent = shorts.length;
-  $("#nLargo").textContent = all.filter(v => v.tipo === "largo").length;
-
-  const tagsHTML = v => (v.tags || []).map(t => `<span>${esc(t)}</span>`).join("");
-  function card(v) {
-    const i = order.indexOf(v);
-    return `<button class="pv pv--${v.tipo === "largo" ? "largo" : "corto"}" data-i="${i}" aria-label="Ver ${esc(v.titulo)} con sonido">
-      <video src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} muted loop playsinline preload="none"></video>
-      <span class="pv__fmt">${v.tipo === "largo" ? "16:9" : "9:16"}</span>
-      <span class="pv__play" aria-hidden="true">▶</span>
-      <span class="pv__info"><span class="pv__nicho">${esc(v.nicho)}</span><b>${esc(v.titulo)}</b><span class="pv__tags">${tagsHTML(v)}</span></span>
-    </button>`;
-  }
-
+  const shorts = all.filter(v => v.tipo !== "largo"), longs = all.filter(v => v.tipo === "largo" && v !== feat);
+  const order = [feat, ...shorts, ...longs].filter(Boolean);
+  const card = (v, big) => {
+    const largo = v.tipo === "largo", box = h("span", { className: "pv__v" }, h("img", { src: v.poster || "", alt: "", loading: "lazy", decoding: "async", width: largo ? 960 : 540, height: largo ? 540 : 960 }));
+    const b = h("button", { type: "button", className: "pv pv--" + (largo ? "largo" : "corto"), "aria-label": big ? "Ver con sonido: " + v.titulo : null }, box);
+    if (!big) b.append(h("span", { className: "vh" }, "Ver con sonido: "), h("b", {}, v.titulo || ""), h("small", {}, (v.tags || []).join(", ")));
+    b.addEventListener("click", () => openLb(order.indexOf(v), b));
+    let vid;
+    b.play = () => {
+      if (!vid) {
+        vid = h("video", { muted: true, loop: true, playsInline: true, preload: "auto", src: v.src, tabIndex: -1 });
+        vid.addEventListener("playing", () => { b.style.setProperty("--d", (vid.duration || 12) + "s"); b.classList.add("is-play"); });
+        box.append(vid);
+      }
+      vid.play().catch(() => {});
+    };
+    b.stop = () => { b.classList.remove("is-play"); if (vid) { vid.pause(); vid.currentTime = 0; } };
+    return b;
+  };
+  const cards = [];
   if (feat) {
-    $("#pfFeatured").innerHTML = `
-      <div class="ft">
-        <div class="ft__media">
-          <video src="${esc(feat.src)}" ${feat.poster ? `poster="${esc(feat.poster)}"` : ""} muted loop playsinline autoplay preload="metadata"></video>
-        </div>
-        <div class="ft__copy">
-          <span class="ft__badge">★ Destacado</span>
-          <span class="pv__nicho">${esc(feat.nicho)}</span>
-          <h3>${esc(feat.titulo)}</h3>
-          ${feat.descripcion ? `<p>${esc(feat.descripcion)}</p>` : ""}
-          <div class="pv__tags">${tagsHTML(feat)}</div>
-          <button class="btn btn--y" data-i="${order.indexOf(feat)}">▶ Ver con sonido</button>
-        </div>
-      </div>`;
+    const c = card(feat, true); c.auto = true; cards.push(c);
+    const go = h("button", { type: "button", className: "btn" }, "Ver con sonido");
+    go.addEventListener("click", () => openLb(0, go));
+    $("#pfFeat").append(h("div", { className: "ft" }, c, h("div", {}, h("h3", {}, feat.titulo), h("p", {}, feat.descripcion || ""), go)));
   }
-  $("#pfShort").innerHTML = shorts.map(card).join("");
-  $("#pfLong").innerHTML = longs.map(card).join("");
-
-  // reproducir al pasar el ratón (ordenador) o al estar en pantalla (móvil)
-  const cards = $$(".pv");
+  shorts.forEach(v => { const c = card(v); cards.push(c); $("#pfShort").append(c); });
+  longs.forEach(v => { const c = card(v); cards.push(c); $("#pfLong").append(c); });
+  if (!mouse) $("#pfHint").textContent = "Toca uno para verlo con sonido.";
+  const saving = navigator.connection && navigator.connection.saveData;
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play() : e.target.stop()), { threshold: .7 });
   cards.forEach(c => {
-    const v = $("video", c);
-    if (canHover) {
-      c.addEventListener("mouseenter", () => { v.preload = "auto"; v.play().catch(() => {}); c.classList.add("is-playing"); });
-      c.addEventListener("mouseleave", () => { v.pause(); c.classList.remove("is-playing"); });
+    if (mouse) {
+      c.addEventListener("pointerenter", c.play); c.addEventListener("focus", () => { if (c.matches(":focus-visible")) c.play(); });
+      if (!c.auto) { c.addEventListener("pointerleave", c.stop); c.addEventListener("blur", c.stop); }
+      const box = $(".pv__v", c);
+      if (!calm) {
+        c.addEventListener("pointermove", e => {
+          const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = Math.min(1, (e.clientY - r.top) / r.height) - .5;
+          box.style.transform = "perspective(900px) rotateX(" + (-y * 7).toFixed(1) + "deg) rotateY(" + (x * 9).toFixed(1) + "deg)";
+        });
+        c.addEventListener("pointerleave", () => { box.style.transform = ""; });
+      }
     }
+    if (!calm && !saving && (!mouse || c.auto)) io.observe(c);
   });
-  if (!canHover) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      const v = $("video", e.target);
-      if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); e.target.classList.add("is-playing"); }
-      else { v.pause(); e.target.classList.remove("is-playing"); }
-    }), { threshold: 0.6 });
-    cards.forEach(c => io.observe(c));
-  }
-  const featVid = $("#pfFeatured video");
-  if (featVid) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? featVid.play().catch(() => {}) : featVid.pause()), { threshold: 0.3 }).observe(featVid);
 
-  // filtros
-  $$(".tab").forEach(t => t.addEventListener("click", () => {
-    $$(".tab").forEach(o => o.classList.remove("is-on"));
-    t.classList.add("is-on");
-    const f = t.dataset.filter;
-    $("#pfFeatured").hidden = f === "corto";
-    $("#pfShortBlock").hidden = f === "largo";
-    $("#pfLongBlock").hidden = f === "corto";
-  }));
-
-  // visor a pantalla completa con sonido
-  const lb = $("#lb"), lbV = $("#lbVideo");
-  let cur = 0;
-  function openLb(i) {
+  /* visor */
+  const lb = $("#lb"), lv = $("#lbVideo");
+  let cur = 0, from = null;
+  function openLb(i, el) {
+    if (el) from = el;
     cur = (i + order.length) % order.length;
     const v = order[cur];
-    $$("video").forEach(o => o !== lbV && o.pause());
-    lbV.src = v.src; lbV.poster = v.poster || ""; lbV.muted = false;
+    cards.forEach(c => c.stop());
     lb.classList.toggle("is-largo", v.tipo === "largo");
-    $("#lbNicho").textContent = v.nicho || "";
+    lv.src = v.src; lv.poster = v.poster || "";
     $("#lbTitle").textContent = v.titulo || "";
-    $("#lbTags").textContent = (v.tags || []).join(" · ");
-    lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    lbV.play().catch(() => {});
+    $("#lbTags").textContent = (v.tags || []).join(", ");
+    if (!lb.open) { lb.showModal(); document.documentElement.style.overflow = "hidden"; }
+    lv.play().catch(() => {});
   }
-  function closeLb() {
-    lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true");
-    lbV.pause(); lbV.removeAttribute("src"); lbV.load();
-    document.body.style.overflow = "";
-    if (featVid) featVid.play().catch(() => {});
-  }
-  document.addEventListener("click", e => {
-    const t = e.target.closest("[data-i]");
-    if (t && t.closest("#portfolio")) openLb(+t.dataset.i);
-  });
-  $("#lbClose").addEventListener("click", closeLb);
+  lb.addEventListener("close", () => { lv.pause(); lv.removeAttribute("src"); lv.load(); document.documentElement.style.overflow = ""; if (from) from.focus({ preventScroll: true }); });
+  $("#lbClose").addEventListener("click", () => lb.close());
   $("#lbPrev").addEventListener("click", () => openLb(cur - 1));
   $("#lbNext").addEventListener("click", () => openLb(cur + 1));
-  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
-  document.addEventListener("keydown", e => {
-    if (!lb.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeLb();
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", e => {
+    if (e.target === lv) return;
     if (e.key === "ArrowRight") openLb(cur + 1);
     if (e.key === "ArrowLeft") openLb(cur - 1);
   });
 
-  // ---------- tu semana ----------
-  const week = {
-    solo: [
-      ["Lunes", "Grabas 3 vídeos… y te quedan horas de edición por delante", false],
-      ["Martes", "Editas el primero. Cortes, subtítulos, música: se te va la tarde", false],
-      ["Miércoles", "No te da tiempo a publicar lo previsto", false],
-      ["Jueves", "Sigues editando en lugar de crear o vender", false],
-      ["Viernes", "Semana con menos vídeos de los que querías", false],
-    ],
-    us: [
-      ["Lunes", "Grabas y nos mandas el crudo por Drive, WeTransfer o WhatsApp", true],
-      ["Martes", "Recibes tus vídeos cortos editados con tu estilo", true],
-      ["Miércoles", "Publicas y te dedicas a grabar lo siguiente", true],
-      ["Jueves", "Llega tu vídeo largo con hook, cuerpo y CTA", true],
-      ["Viernes", "Semana completa publicada, sin abrir un editor", true],
-    ],
-  };
-  const wEl = $("#week"), sw = $("#weekSwitch");
-  function drawWeek(us) {
-    wEl.classList.toggle("is-us", us);
-    $("#lblSolo").classList.toggle("is-on", !us);
-    $("#lblUs").classList.toggle("is-on", us);
-    wEl.innerHTML = (us ? week.us : week.solo).map(([d, t, ok]) =>
-      `<div class="day"><b>${d}</b><p>${t}</p><span class="day__st ${ok ? "ok" : "ko"}">${ok ? "✓" : "✕"}</span></div>`).join("");
-  }
-  sw.addEventListener("click", () => {
-    const on = sw.getAttribute("aria-pressed") !== "true";
-    sw.setAttribute("aria-pressed", on);
-    drawWeek(on);
+  /* tu semana: [bloque, ancho editando tú, ancho con nosotros] */
+  const WEEK = [
+    ["Lunes", [["grabar", 40, 40], ["editar", 55, 0], ["enviar", 0, 17]], "Grabas y te quedan horas de edición por delante.", "Grabas y nos mandas el material."],
+    ["Martes", [["editar", 88, 0], ["publicar", 0, 24]], "Cortes, subtítulos, música: se te va el día.", "Recibes tus cortos editados y los publicas."],
+    ["Miércoles", [["editar", 74, 0], ["grabar", 0, 40]], "No te da tiempo a publicar lo previsto.", "Te dedicas a grabar lo siguiente."],
+    ["Jueves", [["editar", 82, 0], ["publicar", 0, 24]], "Sigues editando en lugar de crear o vender.", "Llega tu vídeo largo y lo publicas."],
+    ["Viernes", [["editar", 46, 0], ["publicar", 24, 24]], "Publicas menos de lo que querías.", "Semana completa sin abrir un editor."],
+  ];
+  const wk = $("#week"), NAME = { grabar: "Grabas", editar: "Editas", enviar: "Envías", publicar: "Publicas" };
+  const rows = WEEK.map(([d, bl, a, b]) => {
+    const p = h("p", {}, a), bs = bl.map(([t, x, y]) => { const e = h("div", { className: "bk bk--" + t }, h("span", {}, NAME[t])); e.w = [x, y]; return e; });
+    wk.append(h("li", {}, h("b", {}, d), h("div", { className: "lane", "aria-hidden": "true" }, ...bs), p));
+    return { p, bs, t: [a, b] };
   });
-  drawWeek(false);
+  const week = k => rows.forEach(r => { r.p.textContent = r.t[k]; r.bs.forEach(e => e.style.setProperty("--w", e.w[k] + "%")); });
+  $("#seg").addEventListener("change", e => week(e.target.value === "us" ? 1 : 0));
+  week($("#seg input[value=us]").checked ? 1 : 0);
 
-  // ---------- testimonios ----------
-  const tw = $("#testis");
+  /* precios: un bloque por vídeo */
+  $$("#packs li").forEach(li => { const b = $(".pk", li); for (let i = 0; i < +li.dataset.c; i++) { const x = h("i"); x.style.setProperty("--i", i); b.append(x); } });
+
+  /* resultados: solo si hay testimonios reales en config.js */
   const ts = (S.testimonios || []).filter(t => t && (t.texto || t.video));
-  if (!tw) {
-    // sección de resultados oculta por ahora
-  } else if (ts.length) {
-    tw.innerHTML = ts.map(t => `<article class="testi">
-      ${t.video ? `<video src="${t.video}" controls playsinline preload="metadata"></video>` : ""}
-      ${t.texto ? `<p>“${t.texto}”</p>` : ""}
-      <b>${t.nombre || ""}</b><span>${t.nicho || ""}</span></article>`).join("");
-  } else {
-    tw.innerHTML = `<article class="testi testi--ph"><p>Aquí irán los resultados y opiniones de nuestros clientes.</p>
-      <span>¿Quieres ser uno de los primeros? Tu prueba es gratis.</span></article>`;
+  if (ts.length) {
+    ts.forEach(t => $("#testis").append(h("article", { className: "testi" },
+      t.video ? h("video", { src: t.video, controls: true, playsInline: true, preload: "metadata" }) : null,
+      t.texto ? h("p", {}, "«" + t.texto + "»") : null, h("b", {}, t.nombre || ""), h("div", {}, t.nicho || ""))));
+    $("#resultados").hidden = false;
   }
 
-  // ---------- reveal on scroll ----------
-  const ro = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  $$(".reveal").forEach(el => ro.observe(el));
+  /* titulares: cada palabra sube y se enfoca */
+  if (!calm) $$(".js-t").forEach(t => {
+    let i = 0;
+    [...t.children].forEach(s => { const ws = s.textContent.split(" "); s.textContent = ""; ws.forEach((w, k) => { const e = h("span", { className: "w" }, w); e.style.setProperty("--i", i++); s.append(e, k < ws.length - 1 ? " " : ""); }); });
+    t.classList.add("is-wait");
+  });
+  const see = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("is-wait"); e.target.classList.add("is-in"); see.unobserve(e.target); } }), { threshold: .25 });
+  $$(".js-t,#packs").forEach(e => see.observe(e));
+
+  /* lo que se mueve con el scroll */
+  const strip = $("#strip"), sph = $(".ph", strip), si = $$("i", strip), ni = $$("#nich li"), nl = $("#nich"), fin = $("#fin"), fw = $("#finW"), fl = $("#finL");
+  const links = $$("#menu a").map(a => [a, $(a.getAttribute("href"))]);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let tick = 0, px = 0;
+  const onScroll = () => {
+    tick = 0;
+    const H = innerHeight;
+    nav.classList.toggle("is-on", scrollY > 12);
+    const p = clamp((H * .86 - strip.getBoundingClientRect().top) / (H * .6), 0, 1);
+    sph.style.setProperty("--p", p);
+    si.forEach((e, k) => e.classList.toggle("is-on", p > (k + .15) / 4));
+    const r = nl.getBoundingClientRect(), k = clamp(Math.floor((H * .55 - r.top) / r.height * ni.length), 0, ni.length - 1);
+    ni.forEach((e, j) => e.classList.toggle("is-on", j === k));
+    if (!calm) { const f = fin.getBoundingClientRect(), q = clamp(f.top / H, -1, 1); fw.style.setProperty("--wx", (q * innerWidth * .05 - px * 14).toFixed(1) + "px"); fl.style.setProperty("--lx", (q * -60 + px * 26).toFixed(1) + "px"); }
+    let on = null; links.forEach(([a, s]) => { if (s.getBoundingClientRect().top < H * .4) on = a; });
+    links.forEach(([a]) => a === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  };
+  const ask = () => { if (!tick) tick = requestAnimationFrame(onScroll); };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
+  if (mouse && !calm) fin.addEventListener("pointermove", e => { px = e.clientX / innerWidth * 2 - 1; ask(); }, { passive: true });
+  onScroll();
 })();
