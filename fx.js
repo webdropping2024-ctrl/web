@@ -53,7 +53,7 @@
     show(L.palabra, 3.6, 5.6, 26, 12, 1.22); show(L.sub, 1.9, 3.5, 18, 8); show(L.card, 5.7, 7.5, 24, 10);
     L.card.style.setProperty("--f", apart ? 1 : out(cl((t - 6) / 1.1)).toFixed(3));
     L.luca.style.opacity = fin ? 0 : 1;
-    [["toma", 0, -170 * M], ["palabra", 34, 0], ["luca", 70, 150 * M], ["sub", 120, 290 * M], ["card", 120, 400 * M]].forEach(([n, a, b]) => { place(L[n], a + (b - a) * k, true); L[n].style.setProperty("--lab", k.toFixed(2)); });
+    [["toma", 0, -170 * M], ["palabra", 3, 0], ["luca", 6, 150 * M], ["sub", 120, 290 * M], ["card", 120, 400 * M]].forEach(([n, a, b]) => { place(L[n], a + (b - a) * k, true); L[n].style.setProperty("--lab", k.toFixed(2)); });
     L.card.style.setProperty("--y0", k > .02 ? (k * 64 * M).toFixed(1) + "px" : L.card.style.getPropertyValue("--y0"));
     scene.style.setProperty("--tx", (k * (M < 1 ? 34 : 70)).toFixed(1) + "px"); scene.style.setProperty("--ss", (1 - k * (M < 1 ? .28 : .1)).toFixed(3));
     scene.style.setProperty("--rx", rx.toFixed(2) + "deg"); scene.style.setProperty("--ry", ry.toFixed(2) + "deg");
