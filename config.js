@@ -31,7 +31,7 @@ window.SITE = {
     { src: "videos/_WEB/videos/corto-entregas.mp4", poster: "img/corto-entregas.webp", titulo: "Vídeo de marca personal", nicho: "Marca personal", tipo: "corto", tags: ["Hook", "Subtítulos", "Motion graphics"] },
     { src: "videos/_WEB/videos/largo-mercado-asia.mp4", poster: "img/largo-mercado-asia.webp", titulo: "Nueva York contra Asia", nicho: "Finanzas", tipo: "largo", tags: ["Animación 3D", "Texto animado"] },
     { src: "videos/_WEB/videos/largo-boda.mp4", poster: "img/largo-boda.webp", titulo: "Película de boda", nicho: "Bodas", tipo: "largo", tags: ["Montaje", "Color", "Música"] },
-    { src: "videos/_WEB/videos/largo-scalping.mp4", poster: "img/largo-scalping.webp", titulo: "Intro de una estrategia de scalping", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "Gráfico animado", "Texto animado"] },
+    { src: "videos/_WEB/videos/largo-scalping.mp4?v=2", poster: "img/largo-scalping.webp?v=2", titulo: "Tres temporalidades en órbita", nicho: "Finanzas", tipo: "largo", tags: ["Animación 3D", "Motion graphics", "Texto animado"] },
     { src: "videos/_WEB/videos/largo-retos.mp4", poster: "img/largo-retos.webp", titulo: "Retos con amigos", nicho: "Entretenimiento", tipo: "largo", tags: ["Gráficos 3D", "Transiciones", "Ritmo"] },
   ],
 
