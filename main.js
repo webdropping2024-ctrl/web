@@ -98,7 +98,7 @@
     if (!lb.open) { lb.showModal(); document.documentElement.style.overflow = "hidden"; }
     lv.play().catch(() => {});
   }
-  lb.addEventListener("close", () => { lv.pause(); lv.removeAttribute("src"); lv.load(); document.documentElement.style.overflow = ""; if (from) from.focus({ preventScroll: true }); });
+  lb.addEventListener("close", () => { if (lb.open) return; lv.pause(); lv.removeAttribute("src"); lv.load(); document.documentElement.style.overflow = ""; if (from) from.focus({ preventScroll: true }); });
   $("#lbClose").addEventListener("click", () => lb.close());
   $("#lbPrev").addEventListener("click", () => openLb(cur - 1));
   $("#lbNext").addEventListener("click", () => openLb(cur + 1));

@@ -20,18 +20,19 @@ window.SITE = {
      - destacado: true en UNO para ponerlo grande arriba (con "descripcion")
      */
   videos: [
-    { src: "videos/_WEB/videos/corto-entregas.mp4", poster: "img/corto-entregas.webp", titulo: "Vídeo de marca personal", nicho: "Marca personal", tipo: "corto", tags: ["Hook", "Subtítulos", "Motion graphics"] },
-    { src: "videos/_WEB/videos/corto-ortodoncia.mp4", poster: "img/corto-ortodoncia.webp", titulo: "3 hábitos de ortodoncia", nicho: "Salud", tipo: "corto", tags: ["Títulos animados", "Gráficos", "Subtítulos"] },
-    { src: "videos/_WEB/videos/largo-trading-hook.mp4", poster: "img/largo-trading-hook.webp", titulo: "Hook con motion graphics", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "Datos animados", "Subtítulos"], destacado: true, descripcion: "Hook de un vídeo de YouTube de trading: los datos clave cobran vida con gráficos animados para atrapar al espectador desde el segundo uno." },
+    { src: "videos/_WEB/videos/largo-accion-precio.mp4", poster: "img/largo-accion-precio.webp", titulo: "El precio, en 3D", nicho: "Finanzas", tipo: "largo", tags: ["Animación 3D", "Motion graphics", "Diseño de sonido"], destacado: true, descripcion: "Fragmento del hook de un vídeo de YouTube de trading. Las dudas flotan sobre el escritorio y la cámara sigue el precio hasta las tres pantallas." },
+    { src: "videos/_WEB/videos/corto-camila.mp4", poster: "img/corto-camila.webp", titulo: "4 metas financieras a los 30", nicho: "Finanzas", tipo: "corto", tags: ["Texto detrás", "Gráficos", "Subtítulos"] },
     { src: "videos/_WEB/videos/corto-hector.mp4", poster: "img/corto-hector.webp", titulo: "Promo de productor digital", nicho: "Negocios", tipo: "corto", tags: ["Gráficos", "Ritmo", "Color"] },
+    { src: "videos/_WEB/videos/corto-inmobiliaria.mp4", poster: "img/corto-inmobiliaria.webp", titulo: "Un piso que se amuebla solo", nicho: "Inmobiliaria", tipo: "corto", tags: ["Muebles con IA", "Títulos", "Subtítulos"] },
+    { src: "videos/_WEB/videos/corto-ortodoncia.mp4", poster: "img/corto-ortodoncia.webp", titulo: "3 hábitos de ortodoncia", nicho: "Salud", tipo: "corto", tags: ["Títulos animados", "Gráficos", "Subtítulos"] },
+    { src: "videos/_WEB/videos/corto-videos-perfectos.mp4", poster: "img/corto-videos-perfectos.webp", titulo: "Vídeos perfectos que no enganchan", nicho: "Marca personal", tipo: "corto", tags: ["Subtítulos", "Texto detrás", "Gráficos"] },
     { src: "videos/_WEB/videos/corto-dra-monica.mp4", poster: "img/corto-dra-monica.webp", titulo: "Blanqueamiento dental", nicho: "Salud", tipo: "corto", tags: ["Subtítulos", "Gráficos", "Ritmo"] },
-    { src: "videos/_WEB/videos/largo-trading-riqueza.mp4", poster: "img/largo-trading-riqueza.webp", titulo: "YouTube de trading", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "B-roll", "Subtítulos"] },
-    { src: "videos/_WEB/videos/corto-analisis.mp4", poster: "img/corto-analisis.webp", titulo: "Análisis táctico", nicho: "Deportes", tipo: "corto", tags: ["Motion graphics", "Análisis animado"] },
-    { src: "videos/_WEB/videos/corto-pantera.mp4", poster: "img/corto-pantera.webp", titulo: "Anuncio de vlog", nicho: "Música", tipo: "corto", tags: ["Gráficos", "Tipografía animada"] },
-    { src: "videos/_WEB/videos/largo-trading-fomo.mp4", poster: "img/largo-trading-fomo.webp", titulo: "Vídeo sobre el FOMO", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "Gráficos", "Subtítulos"] },
     { src: "videos/_WEB/videos/corto-rale11.mp4", poster: "img/corto-rale11.webp", titulo: "Consejo de creador", nicho: "Desarrollo personal", tipo: "corto", tags: ["Subtítulos", "Gráficos"] },
-    { src: "videos/_WEB/videos/corto-resultados.mp4", poster: "img/corto-resultados.webp", titulo: "Resultados de la jornada", nicho: "Deportes", tipo: "corto", tags: ["Gráficos", "Tipografía"] },
-    { src: "videos/_WEB/videos/largo-promo-luca.mp4", poster: "img/largo-promo-luca.webp", titulo: "Promo con motion graphics", nicho: "Motion graphics", tipo: "largo", tags: ["Motion graphics", "Animación UI"] },
+    { src: "videos/_WEB/videos/corto-entregas.mp4", poster: "img/corto-entregas.webp", titulo: "Vídeo de marca personal", nicho: "Marca personal", tipo: "corto", tags: ["Hook", "Subtítulos", "Motion graphics"] },
+    { src: "videos/_WEB/videos/largo-mercado-asia.mp4", poster: "img/largo-mercado-asia.webp", titulo: "Nueva York contra Asia", nicho: "Finanzas", tipo: "largo", tags: ["Animación 3D", "Texto animado"] },
+    { src: "videos/_WEB/videos/largo-boda.mp4", poster: "img/largo-boda.webp", titulo: "Película de boda", nicho: "Bodas", tipo: "largo", tags: ["Montaje", "Color", "Música"] },
+    { src: "videos/_WEB/videos/largo-scalping.mp4", poster: "img/largo-scalping.webp", titulo: "Intro de una estrategia de scalping", nicho: "Finanzas", tipo: "largo", tags: ["Motion graphics", "Gráfico animado", "Texto animado"] },
+    { src: "videos/_WEB/videos/largo-retos.mp4", poster: "img/largo-retos.webp", titulo: "Retos con amigos", nicho: "Entretenimiento", tipo: "largo", tags: ["Gráficos 3D", "Transiciones", "Ritmo"] },
   ],
 
   /* TESTIMONIOS / RESULTADOS (solo reales)
